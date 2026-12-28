@@ -204,13 +204,18 @@ namespace StreamDream
                 displayName: "Stremio",
                 appTargets: new[]
                 {
+                    // Stremio 5
+                    @"%LocalAppData%\Programs\Stremio\stremio-shell-ng.exe",
+                    @"%ProgramFiles%\Stremio\stremio-shell-ng.exe",
+                    // Stremio 4
                     @"%LocalAppData%\Programs\LNV\Stremio-4\stremio.exe",
                     @"%ProgramFiles%\LNV\Stremio-4\stremio.exe",
                     @"%ProgramFiles(x86)%\LNV\Stremio-4\stremio.exe"
                 },
                 websiteUrl: "https://web.stremio.com/",
                 browserArgsTemplate: "--new-window {0}",
-                launchAsEdgeApp: false)
+                launchAsEdgeApp: false,
+                linkProtocol: "stremio")
         };
 
         public MainWindow()
@@ -1342,12 +1347,43 @@ namespace StreamDream
                 }
             }
 
+            if (config.LinkProtocol != null && TryLaunchProtocolHandler(config.LinkProtocol))
+            {
+                return true;
+            }
+
             if (TryLaunchWebsiteInNewWindow(config))
             {
                 return true;
             }
 
             return false;
+        }
+
+        // Finds a desktop app installed in an unexpected folder through the link protocol its
+        // installer registers (for example stremio:). The exe is started directly, because
+        // opening an unregistered protocol makes Windows show a "get an app" prompt.
+        private bool TryLaunchProtocolHandler(string protocol)
+        {
+            string? handlerPath;
+            try
+            {
+                using var commandKey = Registry.ClassesRoot.OpenSubKey($@"{protocol}\shell\open\command");
+                handlerPath = ExtractExecutablePath(commandKey?.GetValue(null) as string ?? string.Empty);
+            }
+            catch
+            {
+                return false;
+            }
+
+            // Skip handlers that aren't the app itself, such as a browser.
+            if (handlerPath == null ||
+                !System.IO.Path.GetFileName(handlerPath).Contains(protocol, StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+
+            return TryLaunchTarget(handlerPath);
         }
 
         private bool TryLaunchEdgeAppWindow(string websiteUrl)
@@ -1541,14 +1577,16 @@ namespace StreamDream
             public string WebsiteUrl { get; }
             public string BrowserArgsTemplate { get; }
             public bool LaunchAsEdgeApp { get; }
+            public string? LinkProtocol { get; }
 
-            public QuickLaunchConfig(string displayName, string[] appTargets, string websiteUrl, string browserArgsTemplate, bool launchAsEdgeApp)
+            public QuickLaunchConfig(string displayName, string[] appTargets, string websiteUrl, string browserArgsTemplate, bool launchAsEdgeApp, string? linkProtocol = null)
             {
                 DisplayName = displayName;
                 AppTargets = appTargets;
                 WebsiteUrl = websiteUrl;
                 BrowserArgsTemplate = browserArgsTemplate;
                 LaunchAsEdgeApp = launchAsEdgeApp;
+                LinkProtocol = linkProtocol;
             }
         }
     }
