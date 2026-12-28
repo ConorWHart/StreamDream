@@ -77,7 +77,7 @@
                              PreviewMouseLeftButtonUp="ThemeList_PreviewMouseLeftButtonUp" PreviewKeyDown="ThemeList_PreviewKeyDown">
                         <ListBox.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <UniformGrid Columns="2"/>
+                                <UniformGrid Columns="4"/>
                             </ItemsPanelTemplate>
                         </ListBox.ItemsPanel>
                     </ListBox>

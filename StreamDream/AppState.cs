@@ -75,7 +75,7 @@ namespace StreamDream
         private bool _isCountdown, _isPaused, _isFinishing, _isUpdateVisible, _hasHours;
         private string _countdownText = "", _hoursPart = "0", _minutesPart = "00", _secondsPart = "00", _endTimeText = "";
         private string _updateMessage = "", _updateShortMessage = "", _updateActionText = "";
-        private double _remainingFraction = 1;
+        private double _remainingFraction = 1, _remainingSeconds;
 
         public AppState(IReadOnlyList<ServiceItem> services)
         {
@@ -94,7 +94,15 @@ namespace StreamDream
         public bool IsCountdown
         {
             get => _isCountdown;
-            set { if (Set(ref _isCountdown, value)) Raise(nameof(IsSetup)); }
+            set
+            {
+                if (!Set(ref _isCountdown, value))
+                    return;
+
+                Raise(nameof(IsSetup));
+                if (!value)
+                    RemainingFraction = 1; // Setup shows a theme's scenery as it is at the start
+            }
         }
 
         // Countdown screen
@@ -104,8 +112,11 @@ namespace StreamDream
         public string SecondsPart { get => _secondsPart; private set => Set(ref _secondsPart, value); }
         public bool HasHours { get => _hasHours; private set => Set(ref _hasHours, value); }
 
-        /// <summary>1 when the timer starts, falling to 0 at the end.</summary>
+        /// <summary>1 on the Setup screen and when the timer starts, falling to 0 at the end.</summary>
         public double RemainingFraction { get => _remainingFraction; private set => Set(ref _remainingFraction, value); }
+
+        /// <summary>Time left in whole seconds, as shown on the clock.</summary>
+        public double RemainingSeconds { get => _remainingSeconds; private set => Set(ref _remainingSeconds, value); }
 
         /// <summary>Clock time the timer ends, or empty while paused.</summary>
         public string EndTimeText { get => _endTimeText; private set => Set(ref _endTimeText, value); }
@@ -167,6 +178,7 @@ namespace StreamDream
             MinutesPart = shown.Minutes.ToString("D2");
             SecondsPart = shown.Seconds.ToString("D2");
             RemainingFraction = total > TimeSpan.Zero ? Math.Clamp(shown / total, 0, 1) : 0;
+            RemainingSeconds = shown.TotalSeconds;
             EndTimeText = _isPaused ? "" : (DateTime.Now + shown).ToString("t");
         }
     }

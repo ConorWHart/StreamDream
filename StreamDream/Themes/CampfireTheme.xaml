@@ -1,0 +1,455 @@
+<UserControl x:Class="StreamDream.Themes.CampfireTheme"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:StreamDream.Themes"
+             FontFamily="pack://application:,,,/Fonts/#Fraunces, Segoe UI"
+             Background="#14231F">
+    <!-- A campsite at night. The fire burns down to embers as the timer runs.
+         Drawn on a fixed 1000x668 canvas that scales with the window. The scenery runs far past
+         the canvas edges so wide or tall windows are filled too. -->
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ThemeResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="FocusRing">
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Border Margin="2" BorderBrush="#F3E6CC" BorderThickness="3" CornerRadius="6"/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="RoundButton" TargetType="Button">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle Fill="{TemplateBinding Background}" RadiusX="34" RadiusY="34"/>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                                <Rectangle x:Name="Shade" Fill="White" Opacity="0" RadiusX="34" RadiusY="34" IsHitTestVisible="False"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.14"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Fill" Value="Black"/>
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.15"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="ThemeButton" TargetType="Button">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle Fill="{TemplateBinding Background}" RadiusX="24" RadiusY="24"/>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                                <Rectangle x:Name="Shade" Fill="White" Opacity="0" RadiusX="24" RadiusY="24" IsHitTestVisible="False"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.14"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Fill" Value="Black"/>
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.15"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="PlainButton" TargetType="Button">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle Fill="{TemplateBinding Background}" RadiusX="10" RadiusY="10"/>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                                <Rectangle x:Name="Shade" Fill="White" Opacity="0" RadiusX="10" RadiusY="10" IsHitTestVisible="False"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.14"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Fill" Value="Black"/>
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.15"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="LogButton" TargetType="Button">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+                <Setter Property="Foreground" Value="#FFECC9"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle Fill="#6B452B" RadiusX="30" RadiusY="30"/>
+                                <!-- The cut end of the log -->
+                                <Grid Width="42" Height="42" HorizontalAlignment="Left" Margin="5,0,0,0">
+                                    <Ellipse Fill="#D5A873"/>
+                                    <Ellipse Margin="6" Stroke="#A8794C" StrokeThickness="3"/>
+                                    <Ellipse Margin="16" Fill="#A8794C"/>
+                                </Grid>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="48,0,8,0"/>
+                                <Rectangle x:Name="Shade" Fill="White" Opacity="0" RadiusX="30" RadiusY="30" IsHitTestVisible="False"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.14"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Fill" Value="Black"/>
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.15"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="TimeBox" TargetType="TextBox">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="#FFD9A0"/>
+                <Setter Property="CaretBrush" Value="#FFD9A0"/>
+                <Setter Property="SelectionBrush" Value="#C2703A"/>
+                <Setter Property="SelectionOpacity" Value="0.3"/>
+                <Setter Property="FontFamily" Value="pack://application:,,,/Fonts/#Fraunces Digits, Segoe UI"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="FontSize" Value="136"/>
+                <Setter Property="MaxLength" Value="2"/>
+                <Setter Property="t:SelectAllOnFocus.IsEnabled" Value="True"/>
+                <Setter Property="Width" Value="204"/>
+                <Setter Property="Height" Value="128"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border x:Name="Edge" ClipToBounds="True" Background="Transparent" BorderBrush="Transparent" BorderThickness="2" CornerRadius="14">
+                                <ScrollViewer x:Name="PART_ContentHost" Margin="0,-34" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Edge" Property="BorderBrush" Value="#7D6A4C"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Edge" Property="BorderBrush" Value="#FFB04A"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <t:CampfireConverter x:Key="Campfire"/>
+
+            <!-- Pine forest, far and near. Repeats every 1980 so it fills wide windows -->
+            <Geometry x:Key="FarPines">F1 M-483 307 L-467 365 H-499 Z M-483 338 L-459 395 H-507 Z M-483 369 L-451 425 H-515 Z M-483 400 L-443 455 H-523 Z M-483 430 L-435 485 H-531 Z M-488 477 h10 V500 h-10 Z M-395 223 L-371 306 H-419 Z M-395 267 L-360 349 H-430 Z M-395 311 L-349 392 H-441 Z M-395 356 L-337 435 H-453 Z M-395 400 L-326 478 H-464 Z M-402 467 h14 V500 h-14 Z M-347 306 L-330 364 H-364 Z M-347 337 L-322 394 H-372 Z M-347 368 L-314 424 H-380 Z M-347 399 L-306 454 H-388 Z M-347 430 L-298 484 H-396 Z M-352 477 h10 V500 h-10 Z M-297 239 L-275 317 H-319 Z M-297 281 L-264 358 H-330 Z M-297 323 L-253 398 H-341 Z M-297 364 L-243 439 H-351 Z M-297 406 L-232 479 H-362 Z M-304 469 h13 V500 h-13 Z M-221 253 L-200 327 H-242 Z M-221 292 L-190 365 H-252 Z M-221 332 L-180 404 H-262 Z M-221 372 L-169 442 H-273 Z M-221 411 L-159 480 H-283 Z M-227 470 h12 V500 h-12 Z M-185 279 L-166 345 H-204 Z M-185 314 L-157 380 H-213 Z M-185 350 L-148 414 H-222 Z M-185 385 L-139 448 H-231 Z M-185 420 L-130 482 H-240 Z M-191 473 h11 V500 h-11 Z M-113 231 L-90 312 H-136 Z M-113 274 L-79 353 H-147 Z M-113 317 L-68 395 H-158 Z M-113 360 L-57 437 H-169 Z M-113 403 L-46 478 H-180 Z M-120 468 h13 V500 h-13 Z M-74 308 L-58 366 H-90 Z M-74 339 L-50 395 H-98 Z M-74 370 L-42 425 H-106 Z M-74 400 L-34 455 H-114 Z M-74 431 L-26 485 H-122 Z M-79 477 h10 V500 h-10 Z M-7 296 L10 357 H-24 Z M-7 329 L19 389 H-33 Z M-7 362 L27 421 H-41 Z M-7 394 L35 452 H-49 Z M-7 427 L44 484 H-58 Z M-12 476 h10 V500 h-10 Z M67 265 L87 335 H47 Z M67 302 L97 372 H37 Z M67 340 L106 408 H28 Z M67 378 L116 445 H18 Z M67 415 L126 481 H8 Z M61 472 h12 V500 h-12 Z M130 308 L146 365 H114 Z M130 338 L154 395 H106 Z M130 369 L162 425 H98 Z M130 400 L170 455 H90 Z M130 431 L178 485 H82 Z M125 477 h10 V500 h-10 Z M186 227 L209 309 H163 Z M186 271 L220 351 H152 Z M186 314 L232 394 H140 Z M186 358 L243 436 H129 Z M186 402 L254 478 H118 Z M179 467 h14 V500 h-14 Z M224 286 L242 350 H206 Z M224 320 L251 384 H197 Z M224 355 L260 417 H188 Z M224 389 L269 450 H179 Z M224 423 L277 483 H171 Z M219 474 h11 V500 h-11 Z M291 296 L308 357 H274 Z M291 329 L317 389 H265 Z M291 361 L325 420 H257 Z M291 394 L334 452 H248 Z M291 427 L342 484 H240 Z M286 476 h10 V500 h-10 Z M338 305 L355 364 H321 Z M338 336 L363 394 H313 Z M338 368 L371 424 H305 Z M338 399 L379 454 H297 Z M338 430 L387 484 H289 Z M333 477 h10 V500 h-10 Z M389 247 L410 323 H368 Z M389 288 L421 362 H357 Z M389 328 L431 401 H347 Z M389 368 L442 441 H336 Z M389 409 L452 480 H326 Z M383 470 h13 V500 h-13 Z M462 265 L482 336 H442 Z M462 303 L492 372 H432 Z M462 340 L501 408 H423 Z M462 378 L511 445 H413 Z M462 416 L521 481 H403 Z M456 472 h12 V500 h-12 Z M534 247 L556 323 H512 Z M534 287 L566 362 H502 Z M534 328 L576 401 H492 Z M534 368 L587 441 H481 Z M534 409 L597 480 H471 Z M528 470 h13 V500 h-13 Z M593 244 L615 321 H571 Z M593 285 L625 361 H561 Z M593 326 L636 400 H550 Z M593 367 L646 440 H540 Z M593 408 L657 480 H529 Z M587 469 h13 V500 h-13 Z M645 229 L668 310 H622 Z M645 273 L679 352 H611 Z M645 316 L690 394 H600 Z M645 359 L702 436 H588 Z M645 403 L713 478 H577 Z M638 468 h14 V500 h-14 Z M713 214 L737 300 H689 Z M713 260 L749 344 H677 Z M713 306 L761 389 H665 Z M713 351 L773 433 H653 Z M713 397 L784 477 H642 Z M706 466 h14 V500 h-14 Z M744 242 L766 319 H722 Z M744 283 L777 359 H711 Z M744 324 L787 399 H701 Z M744 366 L798 439 H690 Z M744 407 L809 479 H679 Z M738 469 h13 V500 h-13 Z M798 290 L816 353 H780 Z M798 324 L825 386 H771 Z M798 357 L833 418 H763 Z M798 391 L842 451 H754 Z M798 424 L850 483 H746 Z M793 475 h10 V500 h-10 Z M868 262 L888 334 H848 Z M868 300 L898 371 H838 Z M868 338 L908 407 H828 Z M868 376 L918 444 H818 Z M868 414 L927 481 H809 Z M862 471 h12 V500 h-12 Z M919 292 L937 354 H901 Z M919 325 L945 387 H893 Z M919 359 L954 419 H884 Z M919 392 L962 451 H876 Z M919 425 L971 483 H867 Z M914 475 h10 V500 h-10 Z M975 309 L991 366 H959 Z M975 339 L999 396 H951 Z M975 370 L1007 425 H943 Z M975 401 L1015 455 H935 Z M975 431 L1023 485 H927 Z M970 477 h10 V500 h-10 Z M1041 263 L1061 334 H1021 Z M1041 301 L1071 371 H1011 Z M1041 339 L1081 407 H1001 Z M1041 377 L1091 444 H991 Z M1041 415 L1100 481 H982 Z M1035 472 h12 V500 h-12 Z M1108 239 L1130 317 H1086 Z M1108 280 L1141 358 H1075 Z M1108 322 L1152 398 H1064 Z M1108 364 L1163 439 H1053 Z M1108 406 L1173 479 H1043 Z M1101 469 h13 V500 h-13 Z M1161 292 L1179 354 H1143 Z M1161 325 L1187 387 H1135 Z M1161 359 L1196 419 H1126 Z M1161 392 L1204 451 H1118 Z M1161 425 L1213 483 H1109 Z M1156 475 h10 V500 h-10 Z M1212 283 L1230 348 H1194 Z M1212 318 L1239 382 H1185 Z M1212 352 L1248 415 H1176 Z M1212 387 L1257 449 H1167 Z M1212 422 L1266 483 H1158 Z M1207 474 h11 V500 h-11 Z M1291 275 L1310 343 H1272 Z M1291 311 L1319 378 H1263 Z M1291 347 L1329 412 H1253 Z M1291 383 L1338 447 H1244 Z M1291 419 L1347 482 H1235 Z M1285 473 h11 V500 h-11 Z M1355 240 L1377 318 H1333 Z M1355 282 L1388 358 H1322 Z M1355 323 L1399 399 H1311 Z M1355 365 L1409 439 H1301 Z M1355 406 L1420 479 H1290 Z M1349 469 h13 V500 h-13 Z M1392 258 L1413 331 H1371 Z M1392 297 L1423 368 H1361 Z M1392 335 L1433 406 H1351 Z M1392 374 L1443 443 H1341 Z M1392 413 L1453 481 H1331 Z M1386 471 h12 V500 h-12 Z M1435 249 L1456 324 H1414 Z M1435 289 L1467 363 H1403 Z M1435 329 L1477 402 H1393 Z M1435 369 L1487 441 H1383 Z M1435 409 L1498 480 H1372 Z M1429 470 h13 V500 h-13 Z</Geometry>
+            <Geometry x:Key="NearPines">F1 M-450 183 L-420 287 H-480 Z M-450 238 L-406 341 H-494 Z M-450 294 L-392 395 H-508 Z M-450 349 L-378 448 H-522 Z M-450 405 L-363 502 H-537 Z M-459 488 h17 V530 h-17 Z M-393 236 L-368 324 H-418 Z M-393 283 L-356 370 H-430 Z M-393 330 L-344 415 H-442 Z M-393 377 L-332 461 H-454 Z M-393 424 L-319 506 H-467 Z M-400 495 h15 V530 h-15 Z M-295 205 L-267 303 H-323 Z M-295 257 L-254 353 H-336 Z M-295 309 L-241 403 H-349 Z M-295 361 L-227 454 H-363 Z M-295 413 L-214 504 H-376 Z M-303 491 h16 V530 h-16 Z M-213 262 L-190 342 H-236 Z M-213 305 L-179 384 H-247 Z M-213 347 L-168 425 H-258 Z M-213 390 L-157 467 H-269 Z M-213 433 L-146 509 H-280 Z M-220 498 h13 V530 h-13 Z M-181 191 L-152 293 H-210 Z M-181 245 L-138 345 H-224 Z M-181 299 L-124 398 H-238 Z M-181 354 L-110 450 H-252 Z M-181 408 L-96 503 H-266 Z M-189 489 h17 V530 h-17 Z M-60 197 L-32 297 H-88 Z M-60 251 L-18 349 H-102 Z M-60 304 L-4 400 H-116 Z M-60 357 L9 452 H-129 Z M-60 410 L23 503 H-143 Z M-68 490 h17 V530 h-17 Z M5 258 L28 340 H-18 Z M5 302 L39 382 H-29 Z M5 345 L51 424 H-41 Z M5 389 L62 466 H-52 Z M5 432 L73 508 H-63 Z M-2 497 h14 V530 h-14 Z M50 290 L70 362 H30 Z M50 328 L80 399 H20 Z M50 367 L90 436 H10 Z M50 405 L100 474 H-0 Z M50 444 L110 511 H-10 Z M44 501 h12 V530 h-12 Z M143 247 L167 332 H119 Z M143 292 L179 376 H107 Z M143 338 L190 420 H96 Z M143 383 L202 464 H84 Z M143 428 L214 507 H72 Z M136 496 h14 V530 h-14 Z M229 234 L254 323 H204 Z M229 281 L266 369 H192 Z M229 329 L279 415 H179 Z M229 376 L291 460 H167 Z M229 423 L303 506 H155 Z M222 494 h15 V530 h-15 Z M320 208 L347 304 H293 Z M320 259 L361 354 H279 Z M320 311 L374 404 H266 Z M320 362 L387 454 H253 Z M320 414 L401 504 H239 Z M312 491 h16 V530 h-16 Z M703 242 L728 328 H678 Z M703 288 L739 373 H667 Z M703 334 L751 417 H655 Z M703 380 L763 462 H643 Z M703 426 L775 507 H631 Z M696 495 h14 V530 h-14 Z M753 297 L773 367 H733 Z M753 334 L782 403 H724 Z M753 371 L792 439 H714 Z M753 409 L802 475 H704 Z M753 446 L811 511 H695 Z M747 502 h12 V530 h-12 Z M839 203 L867 301 H811 Z M839 255 L880 352 H798 Z M839 308 L894 402 H784 Z M839 360 L907 453 H771 Z M839 412 L921 504 H757 Z M831 491 h16 V530 h-16 Z M892 292 L912 364 H872 Z M892 330 L922 400 H862 Z M892 368 L932 437 H852 Z M892 406 L942 474 H842 Z M892 444 L951 511 H833 Z M886 501 h12 V530 h-12 Z M995 204 L1023 302 H967 Z M995 256 L1036 352 H954 Z M995 308 L1050 403 H940 Z M995 360 L1063 453 H927 Z M995 413 L1076 504 H914 Z M987 491 h16 V530 h-16 Z M1077 279 L1098 354 H1056 Z M1077 319 L1109 393 H1045 Z M1077 359 L1119 432 H1035 Z M1077 400 L1129 471 H1025 Z M1077 440 L1140 510 H1014 Z M1071 500 h13 V530 h-13 Z M1143 260 L1166 341 H1120 Z M1143 303 L1177 383 H1109 Z M1143 346 L1188 425 H1098 Z M1143 389 L1199 467 H1087 Z M1143 433 L1211 508 H1075 Z M1136 498 h14 V530 h-14 Z M1224 205 L1252 303 H1196 Z M1224 257 L1265 353 H1183 Z M1224 309 L1278 403 H1170 Z M1224 361 L1292 454 H1156 Z M1224 413 L1305 504 H1143 Z M1216 491 h16 V530 h-16 Z M1273 283 L1294 357 H1252 Z M1273 323 L1304 395 H1242 Z M1273 362 L1314 434 H1232 Z M1273 402 L1325 472 H1221 Z M1273 441 L1335 510 H1211 Z M1267 500 h12 V530 h-12 Z M1386 282 L1407 357 H1365 Z M1386 322 L1417 395 H1355 Z M1386 361 L1428 433 H1344 Z M1386 401 L1438 472 H1334 Z M1386 441 L1448 510 H1324 Z M1380 500 h12 V530 h-12 Z M1466 238 L1491 326 H1441 Z M1466 285 L1503 371 H1429 Z M1466 331 L1515 416 H1417 Z M1466 378 L1527 461 H1405 Z M1466 425 L1539 507 H1393 Z M1459 495 h15 V530 h-15 Z</Geometry>
+
+            <!-- The lanterns follow the rope's sag -->
+            <Style x:Key="OnTheRope" TargetType="ContentPresenter">
+                <Style.Triggers>
+                    <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                        <Setter Property="Margin" Value="0,3,0,0"/>
+                    </Trigger>
+                    <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                        <Setter Property="Margin" Value="0,13,0,0"/>
+                    </Trigger>
+                    <Trigger Property="ItemsControl.AlternationIndex" Value="2">
+                        <Setter Property="Margin" Value="0,20,0,0"/>
+                    </Trigger>
+                    <Trigger Property="ItemsControl.AlternationIndex" Value="3">
+                        <Setter Property="Margin" Value="0,22,0,0"/>
+                    </Trigger>
+                    <Trigger Property="ItemsControl.AlternationIndex" Value="4">
+                        <Setter Property="Margin" Value="0,20,0,0"/>
+                    </Trigger>
+                    <Trigger Property="ItemsControl.AlternationIndex" Value="5">
+                        <Setter Property="Margin" Value="0,13,0,0"/>
+                    </Trigger>
+                    <Trigger Property="ItemsControl.AlternationIndex" Value="6">
+                        <Setter Property="Margin" Value="0,3,0,0"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- A Quick Launch service: a lantern, lit while it is running -->
+            <DataTemplate x:Key="ServiceLantern">
+                <Button Command="{Binding Launch}" Width="124" Height="118" VerticalAlignment="Top" Cursor="Hand" FocusVisualStyle="{StaticResource FocusRing}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Canvas Background="Transparent">
+                                <Ellipse x:Name="Glow" Canvas.Left="-24" Canvas.Top="0" Width="172" Height="138" Visibility="Hidden">
+                                    <Ellipse.Fill>
+                                        <RadialGradientBrush>
+                                            <GradientStop Offset="0.55" Color="#99FFB04A"/>
+                                            <GradientStop Offset="1" Color="#00FFB04A"/>
+                                        </RadialGradientBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <Path Stroke="#8B9A94" StrokeThickness="4" Data="M44,24 C44,2 80,2 80,24"/>
+                                <Path x:Name="Metal" Fill="#4D5F5F" Data="M30,34 L42,20 H82 L94,34 Z M18,102 H106 A4,4 0 0 1 110,106 V110 A4,4 0 0 1 106,114 H18 A4,4 0 0 1 14,110 V106 A4,4 0 0 1 18,102 Z"/>
+                                <Rectangle x:Name="Glass" Canvas.Left="2" Canvas.Top="34" Width="120" Height="70" RadiusX="10" RadiusY="10" Fill="#274A50"/>
+                                <Rectangle x:Name="Shade" Canvas.Left="2" Canvas.Top="34" Width="120" Height="70" RadiusX="10" RadiusY="10" Fill="White" Opacity="0"/>
+                                <StackPanel Canvas.Top="41" Width="124">
+                                    <Path x:Name="Glyph" Data="{Binding Icon}" Fill="#E4EAD9" Width="26" Height="26" Stretch="Uniform"/>
+                                    <TextBlock x:Name="Label" Text="{Binding Name}" Foreground="#E4EAD9" FontSize="18.5" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Canvas>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.12"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.22"/>
+                                </Trigger>
+                                <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                    <Setter TargetName="Glow" Property="Visibility" Value="Visible"/>
+                                    <Setter TargetName="Metal" Property="Fill" Value="#7A5230"/>
+                                    <Setter TargetName="Glass" Property="Fill" Value="#FFC061"/>
+                                    <Setter TargetName="Glyph" Property="Fill" Value="#2A1712"/>
+                                    <Setter TargetName="Label" Property="Foreground" Value="#2A1712"/>
+                                </DataTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Viewbox>
+        <Grid Width="1000" Height="668">
+            <!-- Campsite. The flames, firelight and stars follow the time left -->
+            <Canvas IsHitTestVisible="False">
+                <Rectangle Canvas.Left="-4000" Canvas.Top="-4000" Width="9000" Height="4700">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush MappingMode="Absolute" StartPoint="0,4000" EndPoint="0,4700">
+                            <GradientStop Offset="0" Color="#0F1C2E"/>
+                            <GradientStop Offset="0.6" Color="#17303D"/>
+                            <GradientStop Offset="1" Color="#21434A"/>
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+                <Path Fill="#F3E6CC" Opacity="{Binding RemainingFraction, Converter={StaticResource Campfire}, ConverterParameter=stars}" Data="M434.4,292 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M432.8,266 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M-104.2,100 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M481.8,328 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M1132.8,101 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M422.8,161 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M-307.2,281 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M806.8,27 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M318.8,237 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M1020.8,321 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M-169.2,325 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M1211.8,276 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M-370.2,24 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M1308.8,129 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M-430.6,243 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M410.8,308 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M570.8,125 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M110.8,261 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M864.4,49 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M849.4,148 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M635.8,48 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M28.8,167 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M558.8,153 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M-348.2,294 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M328.4,61 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M299.8,40 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M1243.8,6 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M-62.6,32 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M276.4,209 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M-343.2,295 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M-85.6,144 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M-313.6,165 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M-460.2,215 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M-217.2,132 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M-285.2,11 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M460.8,255 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M904.8,292 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M424.8,266 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M1006.4,73 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M826.8,202 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M316.8,221 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M-492.2,144 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M130.8,16 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M-109.2,207 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M822.8,301 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M-405.2,80 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M412.8,138 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M1090.4,318 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M1208.4,157 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M-341.2,44 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M-65.2,304 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M4.8,13 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M262.8,196 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M435.8,71 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M498.8,300 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M1282.8,203 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M792.4,84 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M1367.8,122 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M18.8,103 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M1021.8,328 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M-89.6,204 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M744.4,46 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M-394.2,59 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M-412.6,268 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M-3.6,206 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M369.4,311 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M108.8,272 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M1411.8,41 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M-25.2,251 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M845.8,321 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M-340.2,149 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M1385.8,110 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M-458.6,41 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M350.8,234 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M-368.2,29 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M84.8,194 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M679.8,73 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M249.4,76 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M184.8,273 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M1446.8,77 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M-420.6,15 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M1371.8,189 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M146.8,23 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M733.4,44 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M-354.6,165 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M-212.2,43 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M435.4,285 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M1016.8,28 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M1017.4,72 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M227.8,49 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M477.4,45 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M1441.4,21 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M680.8,13 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M864.4,201 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M700.8,12 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M-344.2,47 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M817.4,65 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M1308.8,219 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M183.8,204 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M929.4,303 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M409.8,242 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M-321.2,271 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M-431.2,164 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M-312.2,252 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M-20.6,63 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M1104.8,320 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M1393.4,254 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M1343.4,11 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M123.8,79 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0 M759.8,109 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0"/>
+                <Path Fill="#1B3A42" Data="{StaticResource FarPines}"/>
+                <Path Fill="#1B3A42" Data="{StaticResource FarPines}" Canvas.Left="-1980"/>
+                <Path Fill="#1B3A42" Data="{StaticResource FarPines}" Canvas.Left="1980"/>
+                <Path Fill="#142C33" Data="{StaticResource NearPines}"/>
+                <Path Fill="#142C33" Data="{StaticResource NearPines}" Canvas.Left="-1980"/>
+                <Path Fill="#142C33" Data="{StaticResource NearPines}" Canvas.Left="1980"/>
+                <Path Fill="#0C1B20" Data="F1 M-30 40 L19 208 H-79 Z M-30 130 L43 295 H-103 Z M-30 219 L67 382 H-127 Z M-30 309 L91 468 H-151 Z M-30 398 L115 555 H-175 Z M-44 533 h29 V600 h-29 Z M1030 40 L1079 208 H981 Z M1030 130 L1103 295 H957 Z M1030 219 L1127 382 H933 Z M1030 309 L1151 468 H909 Z M1030 398 L1175 555 H885 Z M1016 533 h29 V600 h-29 Z M-300 120 L-259 264 H-341 Z M-300 197 L-239 338 H-361 Z M-300 274 L-220 413 H-380 Z M-300 350 L-200 487 H-400 Z M-300 427 L-180 562 H-420 Z M-312 542 h24 V600 h-24 Z M1290 100 L1332 250 H1248 Z M1290 180 L1353 328 H1227 Z M1290 260 L1374 405 H1206 Z M1290 340 L1394 482 H1186 Z M1290 420 L1415 560 H1165 Z M1278 540 h25 V600 h-25 Z M-620 60 L-572 222 H-668 Z M-620 146 L-549 306 H-691 Z M-620 233 L-526 389 H-714 Z M-620 319 L-503 473 H-737 Z M-620 406 L-480 557 H-760 Z M-634 535 h28 V600 h-28 Z M-1000 130 L-959 271 H-1041 Z M-1000 205 L-939 344 H-1061 Z M-1000 280 L-920 417 H-1080 Z M-1000 356 L-900 490 H-1100 Z M-1000 431 L-880 562 H-1120 Z M-1012 544 h24 V600 h-24 Z M-1420 50 L-1372 215 H-1468 Z M-1420 138 L-1349 300 H-1491 Z M-1420 226 L-1326 386 H-1514 Z M-1420 314 L-1303 471 H-1537 Z M-1420 402 L-1280 556 H-1560 Z M-1434 534 h28 V600 h-28 Z M-1850 110 L-1808 257 H-1892 Z M-1850 188 L-1787 333 H-1913 Z M-1850 267 L-1766 409 H-1934 Z M-1850 345 L-1746 485 H-1954 Z M-1850 424 L-1725 561 H-1975 Z M-1862 541 h25 V600 h-25 Z M1640 60 L1688 222 H1592 Z M1640 146 L1711 306 H1569 Z M1640 233 L1734 389 H1546 Z M1640 319 L1757 473 H1523 Z M1640 406 L1780 557 H1500 Z M1626 535 h28 V600 h-28 Z M2040 130 L2081 271 H1999 Z M2040 205 L2101 344 H1979 Z M2040 280 L2120 417 H1960 Z M2040 356 L2140 490 H1940 Z M2040 431 L2160 562 H1920 Z M2028 544 h24 V600 h-24 Z M2440 50 L2488 215 H2392 Z M2440 138 L2511 300 H2369 Z M2440 226 L2534 386 H2346 Z M2440 314 L2557 471 H2323 Z M2440 402 L2580 556 H2300 Z M2426 534 h28 V600 h-28 Z M2860 110 L2902 257 H2818 Z M2860 188 L2923 333 H2797 Z M2860 267 L2944 409 H2776 Z M2860 345 L2964 485 H2756 Z M2860 424 L2985 561 H2735 Z M2848 541 h25 V600 h-25 Z"/>
+                <Path Fill="#14231F" Data="M-4000,520 H-500 C-200,496 100,500 500,508 C900,500 1200,496 1500,520 H5000 V5000 H-4000 Z"/>
+                <Ellipse Canvas.Left="30" Canvas.Top="250" Width="940" Height="500" Opacity="{Binding RemainingFraction, Converter={StaticResource Campfire}, ConverterParameter=glow}">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Offset="0" Color="#9EFF9A45"/>
+                            <GradientStop Offset="0.45" Color="#3DD9672F"/>
+                            <GradientStop Offset="1" Color="#00D9672F"/>
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Ellipse Canvas.Left="170" Canvas.Top="532" Width="660" Height="80" Fill="#E07A38" Opacity="{Binding RemainingFraction, Converter={StaticResource Campfire}, ConverterParameter=ground}"/>
+                <!-- Tent -->
+                <Path Fill="#8C5A2C" Data="M112 572 L232 418 L352 572 Z"/>
+                <Path Fill="#5E3D24" Data="M232 418 L300 408 L420 560 L352 572 Z"/>
+                <Path Fill="#F2B75F" Data="M232 418 L192 572 H272 Z"/>
+                <Path Fill="#CF8B40" Data="M232 418 L192 572 H228 C224 520 228 470 232 418 Z"/>
+                <Path Stroke="#D8B98A" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M232 418 L226 406 M232 418 L240 404 M112 572 L92 580 M420 560 L442 568"/>
+                <!-- Sleeping fox -->
+                <Canvas Canvas.Left="744" Canvas.Top="512">
+                    <Path Fill="#B5592F" Data="M6 60 C-4 24 34 0 78 4 C126 8 146 38 134 60 Z"/>
+                    <Path Fill="#CF6D3B" Data="M134 60 C150 34 128 18 116 26 C132 34 118 52 84 50 C50 48 30 50 22 60 Z"/>
+                    <Path Fill="#F3DFC0" Data="M22 60 C24 52 34 48 48 49 C42 53 42 57 46 60 Z"/>
+                    <Path Fill="#CF6D3B" Data="M34 46 L26 14 L46 26 H62 L80 12 L76 42 C74 56 62 62 52 62 C42 62 36 56 34 46 Z"/>
+                    <Path Fill="#F3DFC0" Data="M38 46 C46 44 50 52 53 62 C46 62 40 56 38 46 Z M74 42 C64 42 58 52 55 62 C66 61 74 52 74 42 Z"/>
+                    <Path Stroke="#2A1712" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M41 42 q5 4 9 0 M61 40 q5 4 9 -1"/>
+                    <Ellipse Canvas.Left="50" Canvas.Top="56" Width="8" Height="8" Fill="#2A1712"/>
+                </Canvas>
+                <!-- Fire, drawn upwards from its base at 0,0 -->
+                <Canvas Canvas.Left="500" Canvas.Top="562">
+                    <Canvas.RenderTransform>
+                        <ScaleTransform ScaleX="{Binding RemainingFraction, Converter={StaticResource Campfire}, ConverterParameter=flame}" ScaleY="{Binding RemainingFraction, Converter={StaticResource Campfire}, ConverterParameter=flame}"/>
+                    </Canvas.RenderTransform>
+                    <Path Fill="#E8763A" Data="M0 0 C-58 0 -66 -44 -44 -74 C-40 -58 -32 -54 -28 -56 C-34 -92 -12 -112 4 -134 C6 -106 26 -98 30 -70 C36 -74 38 -82 38 -88 C62 -56 60 0 0 0 Z"/>
+                    <Path Fill="#FFB04A" Data="M0 0 C-40 0 -46 -30 -28 -52 C-24 -42 -18 -42 -16 -44 C-18 -68 -4 -82 4 -98 C8 -76 24 -66 26 -44 C42 -30 32 0 0 0 Z"/>
+                    <Path Fill="#FFE3A1" Data="M0 0 C-24 0 -26 -20 -14 -34 C-6 -40 -2 -50 2 -62 C10 -46 20 -36 20 -22 C20 -8 12 0 0 0 Z"/>
+                </Canvas>
+                <Path Stroke="#4A2C1D" StrokeThickness="18" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M436,574 L556,548 M444,548 L564,574"/>
+                <Path Stroke="#FF8A3D" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M470,566 h12 M508,560 h14 M530,568 h8"/>
+                <Path Fill="#39474A" Data="M400,578 a20,12 0 1 0 40,0 a20,12 0 1 0 -40,0 M438,584 a18,11 0 1 0 36,0 a18,11 0 1 0 -36,0 M479,586 a21,11 0 1 0 42,0 a21,11 0 1 0 -42,0 M526,584 a18,11 0 1 0 36,0 a18,11 0 1 0 -36,0 M560,578 a20,12 0 1 0 40,0 a20,12 0 1 0 -40,0"/>
+                <Path Stroke="#7D6A4C" StrokeThickness="4" Data="M-3000,74 Q-2500,132 -2000,74 Q-1500,132 -1000,74 Q-500,132 0,74 Q500,132 1000,74 Q1500,132 2000,74 Q2500,132 3000,74 Q3500,132 4000,74"/>
+            </Canvas>
+
+            <!-- Setup screen -->
+            <Canvas Visibility="{Binding IsSetup, Converter={StaticResource ShowIf}}">
+                <StackPanel Canvas.Left="34" Canvas.Top="8" Height="60" Orientation="Horizontal">
+                    <TextBlock Text="Stream Dream" FontWeight="SemiBold" FontSize="48" Foreground="#FFD9A0" VerticalAlignment="Center"/>
+                    <Button Style="{StaticResource ThemeButton}" Command="{Binding ChooseTheme}" Width="48" Height="48" Margin="16,0,0,0"
+                            Background="#6B452B" VerticalAlignment="Center" ToolTip="Change theme" AutomationProperties.Name="Change theme">
+                        <Path Data="{StaticResource ThemeIcon}" Fill="#FFD9A0" Width="26" Height="26" Stretch="Uniform"/>
+                    </Button>
+                </StackPanel>
+                <TextBlock Canvas.Right="34" Canvas.Top="20" Text="Quick Launch" FontSize="26" FontWeight="SemiBold" Foreground="#F3E6CC">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Style.Triggers>
+                                <!-- The update notice takes this spot -->
+                                <DataTrigger Binding="{Binding IsUpdateVisible}" Value="True">
+                                    <Setter Property="Visibility" Value="Hidden"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <StackPanel Canvas.Left="170" Canvas.Top="222" Width="220">
+                    <TextBox Style="{StaticResource TimeBox}" Text="{Binding Hours, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Hours"/>
+                    <TextBlock Text="Hours" FontSize="25" Foreground="#F3E6CC" HorizontalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Canvas.Left="390" Canvas.Top="222" Width="220">
+                    <TextBox Style="{StaticResource TimeBox}" Text="{Binding Minutes, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Minutes"/>
+                    <TextBlock Text="Minutes" FontSize="25" Foreground="#F3E6CC" HorizontalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Canvas.Left="610" Canvas.Top="222" Width="220">
+                    <TextBox Style="{StaticResource TimeBox}" Text="{Binding Seconds, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Seconds"/>
+                    <TextBlock Text="Seconds" FontSize="25" Foreground="#F3E6CC" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <Button Style="{StaticResource RoundButton}" Canvas.Left="394" Canvas.Top="592" Width="212" Height="68" Command="{Binding Start}" Background="#FFB04A" Foreground="#2A1712" FontSize="35">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource PlayGlyph}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="21" Height="26" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                        <TextBlock Text="Start" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource LogButton}" Canvas.Left="34" Canvas.Top="596" Width="170" Height="60" Command="{Binding StartPreset}" CommandParameter="0,30,0" FontSize="23" Content="30 min"/>
+                <Button Style="{StaticResource LogButton}" Canvas.Left="214" Canvas.Top="596" Width="170" Height="60" Command="{Binding StartPreset}" CommandParameter="1,0,0" FontSize="23" Content="1 hour"/>
+                <Button Style="{StaticResource LogButton}" Canvas.Left="616" Canvas.Top="596" Width="170" Height="60" Command="{Binding StartPreset}" CommandParameter="1,30,0" FontSize="23" Content="1.5 hours"/>
+                <Button Style="{StaticResource LogButton}" Canvas.Left="796" Canvas.Top="596" Width="170" Height="60" Command="{Binding StartPreset}" CommandParameter="2,0,0" FontSize="23" Content="2 hours"/>
+                <TextBlock Canvas.Right="34" Canvas.Top="560" Text="{Binding VersionText}" FontSize="18" FontWeight="SemiBold" Foreground="#C9D3C6"/>
+                <!-- Update notice -->
+                <Border Canvas.Left="490" Canvas.Top="8" Width="476" Height="56" CornerRadius="14" Background="#F3E6CC" Visibility="{Binding IsUpdateVisible, Converter={StaticResource ShowIf}}">
+                    <DockPanel Margin="16,6,6,6">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource PlainButton}" Command="{Binding ApplyUpdate}" Content="{Binding UpdateActionText}"
+                                Background="#6B452B" Foreground="#FFECC9" FontSize="18" Padding="14,0"/>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource PlainButton}" Command="{Binding DismissUpdate}" Content="Later"
+                                Background="Transparent" Foreground="#2A1712" FontSize="18" Padding="12,0"/>
+                        <TextBlock Text="{Binding UpdateShortMessage}" Foreground="#2A1712" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                </Border>
+            </Canvas>
+
+            <!-- Countdown screen -->
+            <Canvas Visibility="{Binding IsCountdown, Converter={StaticResource ShowIf}}" IsEnabled="{Binding IsInteractive}">
+                <TextBlock Canvas.Left="34" Canvas.Top="20" Text="Quick Launch" FontSize="26" FontWeight="SemiBold" Foreground="#F3E6CC"/>
+                <TextBlock Canvas.Right="34" Canvas.Top="20" FontSize="26" FontWeight="SemiBold" Foreground="#F3E6CC">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Text" Value="{Binding EndTimeText, StringFormat=Lights out at {0}}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                    <Setter Property="Text" Value="Paused"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <!-- Shrinks to fit when the hours need two digits -->
+                <Viewbox Canvas.Left="100" Canvas.Top="222" Width="800" Height="180" StretchDirection="DownOnly">
+                    <TextBlock FontFamily="pack://application:,,,/Fonts/#Fraunces Digits, Segoe UI" FontWeight="SemiBold" Margin="0,-50,0,-46" AutomationProperties.LiveSetting="Off">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="{Binding CountdownText}"/>
+                                <Setter Property="FontSize" Value="200"/>
+                                <Setter Property="Foreground" Value="#FFD9A0"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasHours}" Value="True">
+                                        <Setter Property="FontSize" Value="184"/>
+                                        <Setter Property="Text">
+                                            <Setter.Value>
+                                                <MultiBinding StringFormat="{}{0}:{1}:{2}">
+                                                    <Binding Path="HoursPart"/>
+                                                    <Binding Path="MinutesPart"/>
+                                                    <Binding Path="SecondsPart"/>
+                                                </MultiBinding>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                        <Setter Property="Foreground" Value="#9FA79F"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Viewbox>
+
+                <Button Style="{StaticResource RoundButton}" Canvas.Left="184" Canvas.Top="592" Width="200" Height="68" Command="{Binding TogglePause}" Background="#FFB04A" Foreground="#2A1712" FontSize="29">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="20" Height="24" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,14,0">
+                            <Path.Style>
+                                <Style TargetType="Path">
+                                    <Setter Property="Data" Value="{StaticResource PauseGlyph}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                            <Setter Property="Data" Value="{StaticResource PlayGlyph}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Path.Style>
+                        </Path>
+                        <TextBlock Text="{Binding PauseButtonText}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource LogButton}" Canvas.Left="396" Canvas.Top="596" Width="188" Height="60" Command="{Binding Add30Min}" FontSize="25" Content="+ 30 min"/>
+                <Button Style="{StaticResource RoundButton}" Canvas.Left="596" Canvas.Top="592" Width="220" Height="68" Command="{Binding Stop}" Background="#A8482F" Foreground="#FFF1DA" FontSize="29">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource StopGlyph}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="18" Height="18" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                        <TextBlock Text="Stop timer" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Canvas>
+
+            <!-- Quick Launch, on both screens -->
+            <Canvas IsEnabled="{Binding IsInteractive}">
+                <ItemsControl Canvas.Left="29" Canvas.Top="74" Width="942" Focusable="False" ItemsSource="{Binding Services}" ItemTemplate="{StaticResource ServiceLantern}"
+                              AlternationCount="7" ItemContainerStyle="{StaticResource OnTheRope}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </Canvas>
+        </Grid>
+    </Viewbox>
+</UserControl>

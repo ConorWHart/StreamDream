@@ -1,0 +1,368 @@
+<UserControl x:Class="StreamDream.Themes.BedtimeQuestTheme"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:StreamDream.Themes"
+             FontFamily="pack://application:,,,/Fonts/#JerseyTen, Segoe UI"
+             Background="#171A2B">
+    <!-- A pixel game. The hero walks home to bed as the timer runs (the scrolling world is QuestScene).
+         Drawn on a fixed 1000x668 canvas that scales with the window. The scenery runs far past
+         the canvas edges so wide or tall windows are filled too. -->
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ThemeResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="FocusRing">
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Border Margin="2" BorderBrush="#FFFFFF" BorderThickness="3"/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="PlainButton" TargetType="Button">
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle Fill="{TemplateBinding Background}" RadiusX="0" RadiusY="0"/>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                                <Rectangle x:Name="Shade" Fill="White" Opacity="0" RadiusX="0" RadiusY="0" IsHitTestVisible="False"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.14"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Fill" Value="Black"/>
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.15"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="BlockButton" TargetType="Button">
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+            </Style>
+
+            <Style x:Key="GoldButton" TargetType="Button" BasedOn="{StaticResource BlockButton}">
+                <Setter Property="Background" Value="#F2B93F"/>
+                <Setter Property="Foreground" Value="#2B1A0C"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle Fill="#10121F" Margin="-4"/>
+                                <Rectangle Fill="{TemplateBinding Background}"/>
+                                <Rectangle Fill="#FFDC7A" Height="6" VerticalAlignment="Top"/>
+                                <Rectangle Fill="#C98A22" Height="6" VerticalAlignment="Bottom"/>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Rectangle x:Name="Shade" Fill="White" Opacity="0" IsHitTestVisible="False"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.14"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Fill" Value="Black"/>
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.15"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="BrickButton" TargetType="Button" BasedOn="{StaticResource BlockButton}">
+                <Setter Property="Background" Value="#7A5642"/>
+                <Setter Property="Foreground" Value="#FFF3D6"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle Fill="#10121F" Margin="-4"/>
+                                <Rectangle Fill="{TemplateBinding Background}"/>
+                                <Rectangle Fill="#9A7157" Height="6" VerticalAlignment="Top"/>
+                                <Rectangle Fill="#5A3D2F" Height="6" VerticalAlignment="Bottom"/>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Rectangle x:Name="Shade" Fill="White" Opacity="0" IsHitTestVisible="False"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.14"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Fill" Value="Black"/>
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.15"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="RedButton" TargetType="Button" BasedOn="{StaticResource BlockButton}">
+                <Setter Property="Background" Value="#B8453F"/>
+                <Setter Property="Foreground" Value="#FFF3D6"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle Fill="#10121F" Margin="-4"/>
+                                <Rectangle Fill="{TemplateBinding Background}"/>
+                                <Rectangle Fill="#D96D60" Height="6" VerticalAlignment="Top"/>
+                                <Rectangle Fill="#8A2F30" Height="6" VerticalAlignment="Bottom"/>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Rectangle x:Name="Shade" Fill="White" Opacity="0" IsHitTestVisible="False"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.14"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Fill" Value="Black"/>
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.15"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="TimeBox" TargetType="TextBox">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="#FFE7A8"/>
+                <Setter Property="CaretBrush" Value="#FFE7A8"/>
+                <Setter Property="SelectionBrush" Value="#6E8BD0"/>
+                <Setter Property="SelectionOpacity" Value="0.3"/>
+                <Setter Property="FontFamily" Value="pack://application:,,,/Fonts/#JerseyTen Digits, Segoe UI"/>
+                <Setter Property="FontSize" Value="224"/>
+                <Setter Property="MaxLength" Value="2"/>
+                <Setter Property="t:SelectAllOnFocus.IsEnabled" Value="True"/>
+                <Setter Property="Width" Value="204"/>
+                <Setter Property="Height" Value="144"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border x:Name="Edge" ClipToBounds="True" Background="Transparent" BorderBrush="Transparent" BorderThickness="4">
+                                <ScrollViewer x:Name="PART_ContentHost" Margin="0,-60" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Edge" Property="BorderBrush" Value="#3F4A70"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Edge" Property="BorderBrush" Value="#F2B93F"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <t:TwilightConverter x:Key="Twilight"/>
+
+            <!-- A Quick Launch service: an inventory slot, gold while it is running -->
+            <DataTemplate x:Key="ServiceSlot">
+                <Button Command="{Binding Launch}" Width="126" Height="124" Style="{StaticResource BlockButton}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle Fill="#10121F" Margin="-4"/>
+                                <Rectangle x:Name="Face" Fill="#2C3350"/>
+                                <Rectangle x:Name="Light" Fill="#3F4A70" Height="6" VerticalAlignment="Top"/>
+                                <Rectangle x:Name="Dark" Fill="#20253C" Height="6" VerticalAlignment="Bottom"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <Path x:Name="Glyph" Data="{Binding Icon}" Fill="#EEF0F7" Width="38" Height="38" Stretch="Uniform"/>
+                                    <TextBlock x:Name="Label" Text="{Binding Name}" Foreground="#EEF0F7" FontSize="27" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                                </StackPanel>
+                                <Rectangle x:Name="Shade" Fill="White" Opacity="0" IsHitTestVisible="False"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.14"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Fill" Value="Black"/>
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.15"/>
+                                </Trigger>
+                                <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                    <Setter TargetName="Face" Property="Fill" Value="#F2B93F"/>
+                                    <Setter TargetName="Light" Property="Fill" Value="#FFDC7A"/>
+                                    <Setter TargetName="Dark" Property="Fill" Value="#C98A22"/>
+                                    <Setter TargetName="Glyph" Property="Fill" Value="#2B1A0C"/>
+                                    <Setter TargetName="Label" Property="Foreground" Value="#2B1A0C"/>
+                                </DataTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Viewbox>
+        <Grid Width="1000" Height="668">
+            <!-- The world. More stars come out as the timer runs -->
+            <Canvas IsHitTestVisible="False">
+                <Path Fill="#4C5F85" Data="M1584,176h4v4h-4z M3396,-224h4v4h-4z M700,-180h4v4h-4z M1808,-508h4v4h-4z M-1488,120h4v4h-4z M1192,-216h4v4h-4z M2156,-72h4v4h-4z M3496,-512h4v4h-4z M-2232,-244h4v4h-4z M-516,-556h4v4h-4z M-2260,-152h4v4h-4z M3632,208h4v4h-4z M2680,-52h4v4h-4z M-2660,-92h4v4h-4z M708,-32h4v4h-4z M3052,-72h4v4h-4z M2324,-540h4v4h-4z M2104,-688h4v4h-4z M3812,-160h4v4h-4z M-2484,-640h4v4h-4z M-2708,-508h4v4h-4z M-1020,-88h4v4h-4z M-2756,96h4v4h-4z M800,-368h4v4h-4z M608,-96h4v4h-4z M3900,-500h4v4h-4z M1252,-464h4v4h-4z M2244,-400h4v4h-4z M1092,-696h4v4h-4z M2424,-616h4v4h-4z M744,-32h4v4h-4z M-724,-284h4v4h-4z M1512,252h4v4h-4z M3880,-616h4v4h-4z M2796,-440h4v4h-4z M-420,76h4v4h-4z M-1120,-176h4v4h-4z M-636,-672h4v4h-4z M-2428,-124h4v4h-4z M3276,-592h4v4h-4z M280,-592h4v4h-4z M3932,-404h4v4h-4z M164,-632h4v4h-4z M-2864,164h4v4h-4z M2608,-700h4v4h-4z M-1252,-488h4v4h-4z M-2572,-220h4v4h-4z M252,-272h4v4h-4z M-2404,-124h4v4h-4z M2156,-500h4v4h-4z M3376,-12h4v4h-4z M-792,-356h4v4h-4z M-2288,-384h4v4h-4z M-276,-688h4v4h-4z M-2036,-564h4v4h-4z M-984,20h4v4h-4z M-2176,-692h4v4h-4z M-2512,-224h4v4h-4z M3528,-204h4v4h-4z M-1548,-4h4v4h-4z M1580,-508h4v4h-4z M664,-180h4v4h-4z M-1440,48h4v4h-4z M3300,-568h4v4h-4z M432,-44h4v4h-4z M140,-584h4v4h-4z M232,-272h4v4h-4z M-1260,-700h4v4h-4z M-792,184h4v4h-4z M3580,-96h4v4h-4z M-512,204h4v4h-4z M-2840,-488h4v4h-4z M-1468,-300h4v4h-4z M3996,-84h4v4h-4z M2256,-112h4v4h-4z M-2180,-660h4v4h-4z M-1804,-484h4v4h-4z M616,-436h4v4h-4z M-2924,88h4v4h-4z M1996,-364h4v4h-4z M3800,-400h4v4h-4z M160,-628h4v4h-4z M-2392,-608h4v4h-4z M-1292,-104h4v4h-4z M2212,-452h4v4h-4z M-2876,-88h4v4h-4z M20,-320h4v4h-4z M2096,-236h4v4h-4z M-1960,280h4v4h-4z M1808,-208h4v4h-4z M3816,-112h4v4h-4z M-1892,184h4v4h-4z M160,-516h4v4h-4z M2136,-544h4v4h-4z M-456,228h4v4h-4z M-1132,136h4v4h-4z M2000,-448h4v4h-4z M2940,-508h4v4h-4z M-1704,56h4v4h-4z M2152,260h4v4h-4z M1536,-500h4v4h-4z M2624,272h4v4h-4z M952,-84h4v4h-4z M-2360,-272h4v4h-4z M-2612,-596h4v4h-4z M-2108,-664h4v4h-4z M1196,284h4v4h-4z M-912,-456h4v4h-4z M3060,20h4v4h-4z M208,-440h4v4h-4z M1884,-200h4v4h-4z M-600,-168h4v4h-4z M-1564,248h4v4h-4z M2900,-632h4v4h-4z M-1968,-468h4v4h-4z M924,-128h4v4h-4z M2352,172h4v4h-4z M2044,-72h4v4h-4z M-2396,-416h4v4h-4z M-1264,236h4v4h-4z M-1332,64h4v4h-4z M-2868,-632h4v4h-4z M-796,-280h4v4h-4z M648,-448h4v4h-4z M-2508,-656h4v4h-4z M-1560,-412h4v4h-4z M20,-160h4v4h-4z M1684,296h4v4h-4z M-1924,-608h4v4h-4z M-36,-560h4v4h-4z M688,-364h4v4h-4z M2380,48h4v4h-4z M2660,-168h4v4h-4z M1784,268h4v4h-4z M-1852,-96h4v4h-4z M-2716,244h4v4h-4z M-2856,-216h4v4h-4z M-72,16h4v4h-4z M-448,284h4v4h-4z M-2728,-680h4v4h-4z M1900,-52h4v4h-4z M-2388,-208h4v4h-4z M-2452,48h4v4h-4z M-452,-376h4v4h-4z M-1884,-628h4v4h-4z M-2384,-240h4v4h-4z M1472,-324h4v4h-4z M3036,-656h4v4h-4z M3036,52h4v4h-4z M2764,-568h4v4h-4z M3496,284h4v4h-4z M-204,-340h4v4h-4z M-2308,0h4v4h-4z M-2364,192h4v4h-4z M3476,-672h4v4h-4z M1092,-116h4v4h-4z M-2884,-64h4v4h-4z M2424,-312h4v4h-4z M104,-104h4v4h-4z M-2900,-80h4v4h-4z M-2412,-620h4v4h-4z M-2260,-48h4v4h-4z M-2056,-440h4v4h-4z M-296,-304h4v4h-4z M3020,8h4v4h-4z M1756,-232h4v4h-4z M608,-228h4v4h-4z M3864,-148h4v4h-4z M-2316,-172h4v4h-4z M3144,-176h4v4h-4z M-2756,-384h4v4h-4z M1924,-612h4v4h-4z M936,-680h4v4h-4z M-1116,280h4v4h-4z M2720,-588h4v4h-4z M1072,96h4v4h-4z M2032,-28h4v4h-4z M980,-440h4v4h-4z M-2908,-324h4v4h-4z M-536,-556h4v4h-4z M2552,-76h4v4h-4z M-1344,-172h4v4h-4z M-1612,68h4v4h-4z M-196,-28h4v4h-4z M620,-192h4v4h-4z M-1024,-368h4v4h-4z M312,-20h4v4h-4z M-948,-500h4v4h-4z M2192,-260h4v4h-4z M3584,124h4v4h-4z M3180,236h4v4h-4z M-1360,200h4v4h-4z M-1248,-308h4v4h-4z M-1204,-104h4v4h-4z M-408,-488h4v4h-4z M-1888,-564h4v4h-4z M1064,-344h4v4h-4z M3856,216h4v4h-4z M3952,-660h4v4h-4z M2824,-636h4v4h-4z M-736,140h4v4h-4z M-1616,-588h4v4h-4z M688,-220h4v4h-4z M-748,244h4v4h-4z M-1248,148h4v4h-4z M388,-312h4v4h-4z M2124,-168h4v4h-4z M1044,-12h4v4h-4z M-420,32h4v4h-4z M3872,160h4v4h-4z M2116,-240h4v4h-4z M-376,-624h4v4h-4z M3788,-668h4v4h-4z M-724,192h4v4h-4z M1976,-660h4v4h-4z M2556,24h4v4h-4z M-700,-116h4v4h-4z M-100,-384h4v4h-4z M2316,108h4v4h-4z M1620,-684h4v4h-4z M2248,-564h4v4h-4z M316,-236h4v4h-4z M-1448,-676h4v4h-4z M3300,148h4v4h-4z M-820,-460h4v4h-4z M3380,-556h4v4h-4z M3524,-652h4v4h-4z M2152,-584h4v4h-4z M656,-592h4v4h-4z M2160,-152h4v4h-4z M2364,-48h4v4h-4z M3612,-324h4v4h-4z M-2364,0h4v4h-4z M-1380,-496h4v4h-4z M3748,-216h4v4h-4z M-904,-520h4v4h-4z M2848,-692h4v4h-4z M3184,-220h4v4h-4z M1380,28h4v4h-4z M-2704,-520h4v4h-4z M-1148,-424h4v4h-4z M3376,-348h4v4h-4z M1420,12h4v4h-4z M1260,-188h4v4h-4z M2032,72h4v4h-4z M-1696,-300h4v4h-4z M3952,108h4v4h-4z M2732,224h4v4h-4z M-1168,-612h4v4h-4z M2916,-304h4v4h-4z M-1936,-240h4v4h-4z M712,-500h4v4h-4z M2124,208h4v4h-4z M-2948,-316h4v4h-4z M1504,-120h4v4h-4z M2344,200h4v4h-4z M1116,112h4v4h-4z M3712,264h4v4h-4z M-192,-228h4v4h-4z M-328,-36h4v4h-4z M-1324,-600h4v4h-4z M2912,184h4v4h-4z M3700,116h4v4h-4z M2256,244h4v4h-4z M2876,-576h4v4h-4z M-1256,-452h4v4h-4z M196,-612h4v4h-4z M-464,-152h4v4h-4z M3476,252h4v4h-4z M-376,-432h4v4h-4z M2884,176h4v4h-4z M-2872,-344h4v4h-4z M1132,-616h4v4h-4z M-2696,-252h4v4h-4z M-200,-140h4v4h-4z M-748,-204h4v4h-4z M-2768,-480h4v4h-4z M3628,188h4v4h-4z M-2476,-264h4v4h-4z M3552,-668h4v4h-4z M-1584,-156h4v4h-4z M-256,0h4v4h-4z M3452,236h4v4h-4z M-1852,-220h4v4h-4z M-1784,-172h4v4h-4z M2924,-172h4v4h-4z M3880,-8h4v4h-4z M2644,-252h4v4h-4z M1032,-108h4v4h-4z M2644,-612h4v4h-4z M3208,-476h4v4h-4z M596,-164h4v4h-4z M1576,-404h4v4h-4z M3808,44h4v4h-4z M1600,-48h4v4h-4z M-1656,-168h4v4h-4z M1212,160h4v4h-4z M1584,-440h4v4h-4z M-448,-16h4v4h-4z M3924,188h4v4h-4z M1992,-488h4v4h-4z M-508,168h4v4h-4z M-1844,288h4v4h-4z M1460,-164h4v4h-4z M-764,-116h4v4h-4z M1076,-496h4v4h-4z M364,-152h4v4h-4z M-2064,-188h4v4h-4z M-2960,-84h4v4h-4z M88,-672h4v4h-4z M1408,292h4v4h-4z M-2640,-172h4v4h-4z M280,-144h4v4h-4z M3560,-124h4v4h-4z M-2004,-200h4v4h-4z M-2240,4h4v4h-4z M-1636,-636h4v4h-4z M1412,-232h4v4h-4z M3556,244h4v4h-4z M308,-428h4v4h-4z M-984,-216h4v4h-4z M1036,-572h4v4h-4z M-220,-256h4v4h-4z M3680,256h4v4h-4z M900,-164h4v4h-4z M-404,-592h4v4h-4z M-1432,-272h4v4h-4z M2060,-672h4v4h-4z M-872,-568h4v4h-4z M2748,96h4v4h-4z M716,84h4v4h-4z M884,78h4v4h-4z M972,88h4v4h-4z M676,60h4v4h-4z"/>
+                <Path Fill="#E9DFB8" Opacity="{Binding RemainingFraction, Converter={StaticResource Twilight}, ConverterParameter=stars}" Data="M-2816,-664h8v8h-8z M-1412,-544h8v8h-8z M-1140,-688h8v8h-8z M2628,-412h8v8h-8z M-364,40h8v8h-8z M-92,-452h8v8h-8z M2076,-192h8v8h-8z M-2144,-192h8v8h-8z M2984,-104h8v8h-8z M-1996,172h8v8h-8z M1180,-64h8v8h-8z M-948,32h8v8h-8z M-1384,16h8v8h-8z M1344,196h8v8h-8z M576,-680h8v8h-8z M76,-52h8v8h-8z M1336,-72h8v8h-8z M-1692,-152h8v8h-8z M-1328,184h8v8h-8z M2168,-156h8v8h-8z M2228,-480h8v8h-8z M1336,-480h8v8h-8z M3972,-148h8v8h-8z M2008,-100h8v8h-8z M-1884,-464h8v8h-8z M3068,-60h8v8h-8z M3636,-348h8v8h-8z M-1520,-380h8v8h-8z M1940,-380h8v8h-8z M-1408,-480h8v8h-8z M3372,-504h8v8h-8z M-2208,-564h8v8h-8z M-1040,-568h8v8h-8z M2952,-612h8v8h-8z M-876,-304h8v8h-8z M-2208,-256h8v8h-8z M3816,260h8v8h-8z M452,-144h8v8h-8z M3468,20h8v8h-8z M-1968,-496h8v8h-8z M296,-60h8v8h-8z M2612,116h8v8h-8z M-2856,-604h8v8h-8z M-1356,-120h8v8h-8z M2588,-336h8v8h-8z M3724,288h8v8h-8z M-44,-584h8v8h-8z M2772,-184h8v8h-8z M2196,76h8v8h-8z M-188,-188h8v8h-8z M2616,152h8v8h-8z M-1452,120h8v8h-8z M-2424,-208h8v8h-8z M-2132,-676h8v8h-8z M-2696,80h8v8h-8z M1516,-72h8v8h-8z M1216,224h8v8h-8z M1656,-208h8v8h-8z M-1800,-508h8v8h-8z M-1492,-584h8v8h-8z M-1332,-524h8v8h-8z M3880,-540h8v8h-8z M-684,248h8v8h-8z M2512,-604h8v8h-8z M1748,-640h8v8h-8z M-1900,272h8v8h-8z M2576,-228h8v8h-8z M-2368,80h8v8h-8z M-2208,-368h8v8h-8z M200,-224h8v8h-8z M492,-176h8v8h-8z M-96,-260h8v8h-8z M-1280,-88h8v8h-8z M56,-688h8v8h-8z M2192,16h8v8h-8z M-2668,164h8v8h-8z M-1360,-516h8v8h-8z M340,-236h8v8h-8z M-56,56h8v8h-8z M32,-288h8v8h-8z M-1404,-84h8v8h-8z M-1648,-604h8v8h-8z M1196,108h8v8h-8z M-2876,-372h8v8h-8z M-2308,120h8v8h-8z M3896,20h8v8h-8z M2152,260h8v8h-8z M312,-120h8v8h-8z M1908,-508h8v8h-8z M1128,-104h8v8h-8z M-208,124h8v8h-8z M3244,-436h8v8h-8z M-712,232h8v8h-8z M-2048,60h8v8h-8z M3084,96h8v8h-8z M-1692,132h8v8h-8z M320,-564h8v8h-8z M-300,200h8v8h-8z M1412,8h8v8h-8z M-1516,-288h8v8h-8z M-1308,36h8v8h-8z M-1488,-628h8v8h-8z M3528,-352h8v8h-8z M-532,-220h8v8h-8z M-2176,-692h8v8h-8z M-88,-48h8v8h-8z M2108,-652h8v8h-8z M-1100,-424h8v8h-8z M2456,-396h8v8h-8z M-236,-480h8v8h-8z M2404,-288h8v8h-8z M1664,-516h8v8h-8z M1364,-624h8v8h-8z M188,-176h8v8h-8z M1076,-44h8v8h-8z M-1256,16h8v8h-8z M-2024,80h8v8h-8z M236,-112h8v8h-8z M-2816,-584h8v8h-8z M2040,-592h8v8h-8z M3052,-460h8v8h-8z M-900,-248h8v8h-8z M288,-184h8v8h-8z M-2588,76h8v8h-8z M-1400,-40h8v8h-8z M76,-692h8v8h-8z M-2196,-436h8v8h-8z M-948,-420h8v8h-8z M-208,-140h8v8h-8z M1424,-180h8v8h-8z M1264,-120h8v8h-8z M3932,-600h8v8h-8z M2224,-248h8v8h-8z M3628,-40h8v8h-8z M-2376,-140h8v8h-8z M1892,-16h8v8h-8z M3216,276h8v8h-8z M-2632,-308h8v8h-8z M-1692,-308h8v8h-8z M-1616,176h8v8h-8z M1056,-148h8v8h-8z M2004,-92h8v8h-8z M-2524,-264h8v8h-8z M1048,-272h8v8h-8z M-672,-164h8v8h-8z M264,-88h8v8h-8z M-444,-328h8v8h-8z M1344,-408h8v8h-8z M956,-32h8v8h-8z M-792,-128h8v8h-8z M800,76h4v4h-4z M980,232h4v4h-4z"/>
+                <Rectangle Canvas.Left="-4000" Canvas.Top="460" Width="9000" Height="4600" Fill="#4B332A"/>
+                <t:QuestScene RemainingSeconds="{Binding RemainingSeconds}" IsJourney="{Binding IsCountdown}" IsPaused="{Binding IsPaused}"/>
+            </Canvas>
+
+            <!-- Setup screen -->
+            <Canvas Visibility="{Binding IsSetup, Converter={StaticResource ShowIf}}">
+                <StackPanel Canvas.Left="36" Canvas.Top="8" Height="68" Orientation="Horizontal">
+                    <TextBlock Text="Stream Dream" FontSize="75" Foreground="#FFF3D6" VerticalAlignment="Center"/>
+                    <Button Style="{StaticResource RedButton}" Command="{Binding ChooseTheme}" Width="46" Height="46" Margin="20,0,0,0"
+                            VerticalAlignment="Center" ToolTip="Change theme" AutomationProperties.Name="Change theme">
+                        <Path Data="{StaticResource ThemeIcon}" Fill="#FFF3D6" Width="26" Height="26" Stretch="Uniform"/>
+                    </Button>
+                </StackPanel>
+
+                <StackPanel Canvas.Left="36" Canvas.Top="86" Width="204">
+                    <TextBox Style="{StaticResource TimeBox}" Text="{Binding Hours, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Hours"/>
+                    <TextBlock Text="Hours" FontSize="36" Foreground="#C3D0E6" HorizontalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Canvas.Left="248" Canvas.Top="86" Width="204">
+                    <TextBox Style="{StaticResource TimeBox}" Text="{Binding Minutes, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Minutes"/>
+                    <TextBlock Text="Minutes" FontSize="36" Foreground="#C3D0E6" HorizontalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Canvas.Left="460" Canvas.Top="86" Width="204">
+                    <TextBox Style="{StaticResource TimeBox}" Text="{Binding Seconds, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Seconds"/>
+                    <TextBlock Text="Seconds" FontSize="36" Foreground="#C3D0E6" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <Button Style="{StaticResource GoldButton}" Canvas.Left="706" Canvas.Top="108" Width="250" Height="104" Command="{Binding Start}" FontSize="60">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource PlayGlyph}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="28" Height="34" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                        <TextBlock Text="Start" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource BrickButton}" Canvas.Left="150" Canvas.Top="316" Width="156" Height="50" Command="{Binding StartPreset}" CommandParameter="0,30,0" FontSize="34" Content="30 min"/>
+                <Button Style="{StaticResource BrickButton}" Canvas.Left="322" Canvas.Top="288" Width="156" Height="50" Command="{Binding StartPreset}" CommandParameter="1,0,0" FontSize="34" Content="1 hour"/>
+                <Button Style="{StaticResource BrickButton}" Canvas.Left="494" Canvas.Top="316" Width="156" Height="50" Command="{Binding StartPreset}" CommandParameter="1,30,0" FontSize="34" Content="1.5 hours"/>
+                <Button Style="{StaticResource BrickButton}" Canvas.Left="666" Canvas.Top="288" Width="156" Height="50" Command="{Binding StartPreset}" CommandParameter="2,0,0" FontSize="34" Content="2 hours"/>
+                <TextBlock Canvas.Right="38" Canvas.Top="476" Text="{Binding VersionText}" FontSize="30" Foreground="#E9DFB8"/>
+                <!-- Update notice -->
+                <Border Canvas.Left="490" Canvas.Top="12" Width="476" Height="56" Background="#FFF3D6" Visibility="{Binding IsUpdateVisible, Converter={StaticResource ShowIf}}">
+                    <DockPanel Margin="16,6,6,6">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource PlainButton}" Command="{Binding ApplyUpdate}" Content="{Binding UpdateActionText}"
+                                Background="#B8453F" Foreground="#FFF3D6" FontSize="25" Padding="14,0"/>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource PlainButton}" Command="{Binding DismissUpdate}" Content="Later"
+                                Background="Transparent" Foreground="#2B1A0C" FontSize="25" Padding="12,0"/>
+                        <TextBlock Text="{Binding UpdateShortMessage}" Foreground="#2B1A0C" FontSize="25" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                </Border>
+            </Canvas>
+
+            <!-- Countdown screen -->
+            <Canvas Visibility="{Binding IsCountdown, Converter={StaticResource ShowIf}}" IsEnabled="{Binding IsInteractive}">
+                <TextBlock Canvas.Left="38" Canvas.Top="12" FontSize="38" Foreground="#C3D0E6">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Text" Value="Heading home to bed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                    <Setter Property="Text" Value="Game paused"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsFinishing}" Value="True">
+                                    <Setter Property="Text" Value="Home at last. Good night!"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <TextBlock Canvas.Right="38" Canvas.Top="12" FontSize="38" Foreground="#C3D0E6">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Text" Value="{Binding EndTimeText, StringFormat=Lights out at {0}}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                    <Setter Property="Text" Value=""/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <!-- Shrinks to fit when the hours need two digits -->
+                <Viewbox Canvas.Left="60" Canvas.Top="62" Width="880" Height="168" StretchDirection="DownOnly">
+                    <TextBlock FontFamily="pack://application:,,,/Fonts/#JerseyTen Digits, Segoe UI" Margin="0,-76" AutomationProperties.LiveSetting="Off">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="{Binding CountdownText}"/>
+                                <Setter Property="FontSize" Value="298.67"/>
+                                <Setter Property="Foreground" Value="#FFE7A8"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasHours}" Value="True">
+                                        <Setter Property="Text">
+                                            <Setter.Value>
+                                                <MultiBinding StringFormat="{}{0}:{1}:{2}">
+                                                    <Binding Path="HoursPart"/>
+                                                    <Binding Path="MinutesPart"/>
+                                                    <Binding Path="SecondsPart"/>
+                                                </MultiBinding>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                        <Setter Property="Foreground" Value="#7F8BAD"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Viewbox>
+
+                <Button Style="{StaticResource GoldButton}" Canvas.Left="120" Canvas.Top="246" Width="230" Height="56" Command="{Binding TogglePause}" FontSize="40">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="20" Height="24" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,14,0">
+                            <Path.Style>
+                                <Style TargetType="Path">
+                                    <Setter Property="Data" Value="{StaticResource PauseGlyph}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                            <Setter Property="Data" Value="{StaticResource PlayGlyph}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Path.Style>
+                        </Path>
+                        <TextBlock Text="{Binding PauseButtonText}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource BrickButton}" Canvas.Left="380" Canvas.Top="246" Width="200" Height="56" Command="{Binding Add30Min}" FontSize="38" Content="+ 30 min"/>
+                <Button Style="{StaticResource RedButton}" Canvas.Left="610" Canvas.Top="246" Width="270" Height="56" Command="{Binding Stop}" FontSize="40">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource StopGlyph}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                        <TextBlock Text="Stop timer" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Canvas>
+
+            <!-- Quick Launch, on both screens -->
+            <Canvas IsEnabled="{Binding IsInteractive}">
+                <TextBlock Canvas.Left="38" Canvas.Top="470" Text="Quick Launch" FontSize="40" Foreground="#FFF3D6"/>
+                <ItemsControl Canvas.Left="31" Canvas.Top="524" Width="938" Focusable="False" ItemsSource="{Binding Services}" ItemTemplate="{StaticResource ServiceSlot}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </Canvas>
+        </Grid>
+    </Viewbox>
+</UserControl>

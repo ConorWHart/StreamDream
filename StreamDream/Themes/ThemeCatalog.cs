@@ -22,6 +22,10 @@ namespace StreamDream.Themes
             new ThemeInfo("lights-out", "Lights Out", () => new LightsOutTheme(), Rgb(0x122A5C), Rgb(0xDBE7FF)),
             new ThemeInfo("flip-clock", "Flip Clock", () => new FlipClockTheme(), Rgb(0x6F1B14), Rgb(0xFFE9D8)),
             new ThemeInfo("sundown", "Sundown", () => new SundownTheme(), Rgb(0x7A2A5C), Rgb(0xFFFFFF)),
+            new ThemeInfo("last-show", "Last Show", () => new LastShowTheme(), Rgb(0x150E3A), Rgb(0xF3DCF0)),
+            new ThemeInfo("patchwork", "Patchwork", () => new PatchworkTheme(), Rgb(0x241D2E), Rgb(0xF0E4CD)),
+            new ThemeInfo("campfire", "Campfire", () => new CampfireTheme(), Rgb(0x0F1C2E), Rgb(0xF3E6CC)),
+            new ThemeInfo("bedtime-quest", "Bedtime Quest", () => new BedtimeQuestTheme(), Rgb(0x10121F), Rgb(0xE9DFB8)),
         };
 
         /// <summary>The theme with this id, or the original one if the id is missing or unknown.</summary>

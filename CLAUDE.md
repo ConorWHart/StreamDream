@@ -6,7 +6,7 @@ Read this first in any new session. It explains what the app does, how it is bui
 
 Stream Dream ("Digital Wellness Timer") is a small Windows desktop app that works as a sleep timer for streaming. The user sets a countdown. When it reaches zero the app closes any streaming apps and browser windows that are playing streaming content, then locks the PC.
 
-It also has a **Quick Launch** panel with buttons for seven services (Disney+, Netflix, HBO Max, Paramount+, Prime Video, Peacock, and the Stremio desktop app). Each button opens the service, and lights up while that service is detected as running. The look can be switched between four **themes**.
+It also has a **Quick Launch** panel with buttons for seven services (Disney+, Netflix, HBO Max, Paramount+, Prime Video, Peacock, and the Stremio desktop app). Each button opens the service, and lights up while that service is detected as running. The look can be switched between eight **themes**.
 
 - Owner: Conor (GitHub `ConorWHart`)
 - Repo: https://github.com/ConorWHart/StreamDream (default branch `master`)
@@ -20,12 +20,12 @@ It also has a **Quick Launch** panel with buttons for seven services (Disney+, N
 | Language | C# with `Nullable` and `ImplicitUsings` enabled |
 | Target | `net10.0-windows` (.NET 10 LTS), `OutputType` `WinExe` |
 | IDE | Visual Studio 2026 (18.x) or the .NET 10 SDK. VS 2022 can't build .NET 10 projects |
-| Publish | Framework-dependent (needs the .NET 10 Desktop Runtime on the PC), `win-x64`, single file, ReadyToRun, English-only resources, non-concurrent GC. Exe is about 1.6 MB |
+| Publish | Framework-dependent (needs the .NET 10 Desktop Runtime on the PC), `win-x64`, single file, ReadyToRun, English-only resources, non-concurrent GC. Exe is about 2.5 MB |
 | Icon | `StreamDreamIcon.ico` (copies at repo root and in `StreamDream/`; the project uses the one in `StreamDream/`) |
 | NuGet packages | None |
 | Tests / CI | None yet |
 | Settings / persistence | Only the chosen theme, in `%LocalAppData%\StreamDream\settings.json` (`AppSettings.cs`) |
-| Fonts | Fredoka, Barlow Condensed and Outfit subsets embedded from `StreamDream/Fonts` (SIL Open Font License, texts alongside) |
+| Fonts | Fredoka, Barlow Condensed, Outfit, Jost, Doto, Mali, Fraunces and Jersey 10 (SIL Open Font License) and Yellowtail (Apache 2.0) subsets embedded from `StreamDream/Fonts`, licence texts alongside. The Yellowtail and Mali Bold subsets hold only the letters of "Stream Dream" |
 | Version | `<Version>` in the `.csproj` (starts at 1.0.0). Shown bottom-left of the Setup screen |
 | Updates | Self-updater (`UpdateService.cs`) using GitHub Releases on this repo, which must be public |
 
@@ -71,8 +71,15 @@ StreamDream/
     LightsOutTheme.xaml       Moon and apartment building
     FlipClockTheme.xaml       Red flip clock
     SundownTheme.xaml         Flat colour, big type, setting sun
+    LastShowTheme.xaml        Movie theater at dusk, neon marquee with bulbs
+    PatchworkTheme.xaml       Dark quilt with stitched numbers
+    CampfireTheme.xaml        Tent, fox and a campfire under pines, lanterns for services
+    BedtimeQuestTheme.xaml    Pixel game: a hero walks home to bed through a scrolling forest
+    QuestScene.cs             Bedtime Quest's world: scrolling, coins, the hero and his house
+    Quest/                    Its pixel art (PNG, drawn at 4x)
+    StitchedDigits.cs         Draws Patchwork's numbers (it uses no font for them)
     ThemePicker.xaml(.cs)     "Choose a theme" popup, same look over every theme
-    ThemeHelpers.cs           Converters (moon ring, sunset), `SelectAllOnFocus` and `ShrinkToFit`
+    ThemeHelpers.cs           Converters (moon ring, sunset, nightfall, marquee bulbs, quilt progress, campfire), `SelectAllOnFocus` and `ShrinkToFit`
     ThemeResources.xaml       Shared icons
     Previews/                 Picker pictures, named after the theme id
   Fonts/                      Embedded theme fonts and their licences
@@ -94,8 +101,10 @@ Each theme is a `UserControl` that draws **both** screens (Setup and Countdown) 
 - **Title bar:** `ThemeInfo` caption colours tint the Windows title bar on Windows 11; the original theme keeps the system colours.
 - **Screens:** `IsSetup` / `IsCountdown` drive visibility. `IsInteractive` is false while apps are being closed.
 - **Update notice:** every theme shows it on Setup only. The original uses `UpdateMessage`, the others the shorter `UpdateShortMessage`.
-- **Original:** laid out at real size in a normal or larger window (Setup items don't grow). Below 960x640 `ShrinkToFit` scales the whole screen down, so nothing is cut off and the countdown stays readable. **The other three** are drawn on a fixed 1000x668 canvas inside a `Viewbox`, so everything scales with the window; their scenery runs far past the canvas edges to fill any shape of window. The window itself can't go below 480x340.
-- **Fonts:** `FredokaDigits` is a digits-only Fredoka with equal-width numbers so the countdown doesn't jitter. `BarlowCondensed` was renamed (no space) because WPF otherwise reads "Condensed" as a stretch and picks the wrong weight.
+- **Original:** laid out at real size in a normal or larger window (Setup items don't grow). Below 960x640 `ShrinkToFit` scales the whole screen down, so nothing is cut off and the countdown stays readable. **The others** are drawn on a fixed 1000x668 canvas inside a `Viewbox`, so everything scales with the window; their scenery runs far past the canvas edges to fill any shape of window. The window itself can't go below 480x340.
+- **Progress scenery:** Lights Out, Sundown, Last Show, Patchwork and Campfire change with `RemainingFraction`. It is reset to 1 on returning to Setup, so scenery shared by both screens starts fresh. Converters for large areas move in steps and reuse their last result, so the whole window isn't redrawn every second.
+- **Bedtime Quest's journey:** `QuestScene` is a still picture on Setup. During a countdown the hero stays put and the world scrolls past at 24 units a second. The distance to his house comes from `RemainingSeconds`, so he reaches the door as the timer ends whatever its length; then he is inside and the lights go out. There is a coin every minute and a flag with three coins every five. It is kept light because it runs for the whole timer: six moves a second that only shift layers already drawn, and nothing runs while paused, minimised or on Setup. With Windows' animations turned off it moves once a second. The layers repeat at lengths that divide into 30 minutes of walking, so +30 min doesn't make the scenery jump, and `path.png` has clear ground wherever the house or a coin can stand. Keep both true if the art or speed changes.
+- **Fonts:** `FredokaDigits`, `JostDigits`, `FrauncesDigits` and `JerseyTenDigits` are digits-only copies with equal-width numbers so the countdown doesn't jitter. `Doto`'s colon was redrawn, because the original looked like a dagger. `BarlowCondensed` was renamed (no space) because WPF otherwise reads "Condensed" as a stretch and picks the wrong weight. Jersey 10 is embedded as `JerseyTen`.
 
 **To add a theme:** create the `UserControl`, bind it to `AppState`, add `Themes/Previews/<id>.png` (600x403), and add a line to `ThemeCatalog.All`.
 
@@ -144,7 +153,7 @@ So in practice Edge app windows are used whenever Edge is installed, and the Sto
 
 **Stremio** is the exception: it is a desktop app, so `LaunchAsEdgeApp` is false. Its app targets are Stremio 5 (`%LocalAppData%\Programs\Stremio\stremio-shell-ng.exe`), then Stremio 4 (`%LocalAppData%\Programs\LNV\Stremio-4\stremio.exe`), plus the Program Files equivalents. If none exist, `TryLaunchProtocolHandler` reads the exe registered for `stremio:` links (`LinkProtocol`) from the registry, which covers custom install folders. `https://web.stremio.com/` in the default browser is the last fallback. Detection is by the `stremio` entry in `_streamingAppProcesses`. Stremio runs its streaming server as a child process (`stremio-runtime`), so it is listed in `_killProcessTreeApps`, and a forced kill at timer end takes the whole process tree. A `MessageBox` appears if everything fails.
 
-**To add a service:** add an entry to `_quickLaunchConfigs`, a `ServiceItem` (same key, plus a 20x20 icon path) in `CreateState`, and a case in `TryGetCanonicalServiceName` that returns the same name. Lights Out, Flip Clock and Sundown list services automatically, but their grids are sized for seven (Lights Out has a sleeper in the eighth window). `OriginalTheme.xaml` needs a button on each screen.
+**To add a service:** add an entry to `_quickLaunchConfigs`, a `ServiceItem` (same key, plus a 20x20 icon path) in `CreateState`, and a case in `TryGetCanonicalServiceName` that returns the same name. Every theme except Original lists services automatically, but the grids are sized for seven (the eighth place is a sleeper in Lights Out and a cat in Patchwork, whose `ServicePatch` template also picks the teal patches by service key; Campfire hangs its lanterns at seven set heights to follow the rope). `OriginalTheme.xaml` needs a button on each screen.
 
 ## Updates (`UpdateService.cs` + the `Updates` region of `MainWindow.xaml.cs`)
 

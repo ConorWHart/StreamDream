@@ -1,0 +1,463 @@
+<UserControl x:Class="StreamDream.Themes.PatchworkTheme"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:StreamDream.Themes"
+             FontFamily="pack://application:,,,/Fonts/#Mali, Segoe UI"
+             Background="#33222D">
+    <!-- A quilt. As the timer runs, a needle sews along a row of triangles.
+         Drawn on a fixed 1000x668 canvas that scales with the window. The scenery runs far past
+         the canvas edges so wide or tall windows are filled too. -->
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ThemeResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="FocusRing">
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Border Margin="2" BorderBrush="#F0E4CD" BorderThickness="3" CornerRadius="6"/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Printed cloth and quilting stitches, laid over a plain colour -->
+            <DrawingBrush x:Key="Hatch" TileMode="Tile" Viewport="0,0,34,34" ViewportUnits="Absolute" Viewbox="0,0,34,34" ViewboxUnits="Absolute">
+                <DrawingBrush.Transform>
+                    <RotateTransform Angle="45"/>
+                </DrawingBrush.Transform>
+                <DrawingBrush.Drawing>
+                    <DrawingGroup ClipGeometry="M0,0 H34 V34 H0 Z">
+                        <GeometryDrawing Brush="Transparent" Geometry="M0,0 H34 V34 H0 Z"/>
+                        <GeometryDrawing Geometry="M0,17 H34 M17,0 V34"><GeometryDrawing.Pen><Pen Brush="#21E9DCC4" Thickness="2"><Pen.DashStyle><DashStyle Dashes="3,2.667"/></Pen.DashStyle></Pen></GeometryDrawing.Pen></GeometryDrawing>
+                    </DrawingGroup>
+                </DrawingBrush.Drawing>
+            </DrawingBrush>
+            <DrawingBrush x:Key="Fans" TileMode="Tile" Viewport="0,0,72,36" ViewportUnits="Absolute" Viewbox="0,0,72,36" ViewboxUnits="Absolute">
+                <DrawingBrush.Drawing>
+                    <DrawingGroup ClipGeometry="M0,0 H72 V36 H0 Z">
+                        <GeometryDrawing Brush="Transparent" Geometry="M0,0 H72 V36 H0 Z"/>
+                        <GeometryDrawing Geometry="M2,36 a34,34 0 1 0 68,0 a34,34 0 1 0 -68,0 M13,36 a23,23 0 1 0 46,0 a23,23 0 1 0 -46,0 M24,36 a12,12 0 1 0 24,0 a12,12 0 1 0 -24,0"><GeometryDrawing.Pen><Pen Brush="#26E9DCC4" Thickness="2"><Pen.DashStyle><DashStyle Dashes="3,2.5"/></Pen.DashStyle></Pen></GeometryDrawing.Pen></GeometryDrawing>
+                    </DrawingGroup>
+                </DrawingBrush.Drawing>
+            </DrawingBrush>
+            <DrawingBrush x:Key="Dots" TileMode="Tile" Viewport="0,0,30,30" ViewportUnits="Absolute" Viewbox="0,0,30,30" ViewboxUnits="Absolute">
+                <DrawingBrush.Drawing>
+                    <DrawingGroup ClipGeometry="M0,0 H30 V30 H0 Z">
+                        <GeometryDrawing Brush="Transparent" Geometry="M0,0 H30 V30 H0 Z"/>
+                        <GeometryDrawing Brush="#2BE9DCC4" Geometry="M5.6,8 a2.4,2.4 0 1 0 4.8,0 a2.4,2.4 0 1 0 -4.8,0 M20.6,23 a2.4,2.4 0 1 0 4.8,0 a2.4,2.4 0 1 0 -4.8,0"/>
+                    </DrawingGroup>
+                </DrawingBrush.Drawing>
+            </DrawingBrush>
+            <DrawingBrush x:Key="Ticking" TileMode="Tile" Viewport="0,0,12,12" ViewportUnits="Absolute" Viewbox="0,0,12,12" ViewboxUnits="Absolute">
+                <DrawingBrush.Drawing>
+                    <DrawingGroup ClipGeometry="M0,0 H12 V12 H0 Z">
+                        <GeometryDrawing Brush="Transparent" Geometry="M0,0 H12 V12 H0 Z"/>
+                        <GeometryDrawing Brush="#14E9DCC4" Geometry="M0,0 H4 V12 H0 Z"/>
+                    </DrawingGroup>
+                </DrawingBrush.Drawing>
+            </DrawingBrush>
+
+            <Style x:Key="Patch" TargetType="Button">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle Fill="{TemplateBinding Background}"/>
+                                <Rectangle Fill="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                <Rectangle Margin="6" RadiusX="3" RadiusY="3" Stroke="#61E9DCC4" StrokeThickness="2" StrokeDashArray="3.5,2.5"/>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Rectangle x:Name="Shade" Fill="White" Opacity="0" IsHitTestVisible="False"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.14"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Fill" Value="Black"/>
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.15"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="PlainButton" TargetType="Button">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle Fill="{TemplateBinding Background}" RadiusX="10" RadiusY="10"/>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                                <Rectangle x:Name="Shade" Fill="White" Opacity="0" RadiusX="10" RadiusY="10" IsHitTestVisible="False"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.14"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Fill" Value="Black"/>
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.15"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="RoundButton" TargetType="Button">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle Fill="{TemplateBinding Background}" RadiusX="24" RadiusY="24"/>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                                <Rectangle x:Name="Shade" Fill="White" Opacity="0" RadiusX="24" RadiusY="24" IsHitTestVisible="False"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.14"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Fill" Value="Black"/>
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.15"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- The number itself is drawn by StitchedDigits underneath, so the text is invisible -->
+            <Style x:Key="TimeBox" TargetType="TextBox">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="Transparent"/>
+                <Setter Property="CaretBrush" Value="#F0E4CD"/>
+                <Setter Property="SelectionBrush" Value="#C79A55"/>
+                <Setter Property="SelectionOpacity" Value="0.25"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="FontSize" Value="100"/>
+                <Setter Property="MaxLength" Value="2"/>
+                <Setter Property="t:SelectAllOnFocus.IsEnabled" Value="True"/>
+                <Setter Property="Width" Value="212"/>
+                <Setter Property="Height" Value="160"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border x:Name="Edge" ClipToBounds="True" Background="Transparent" BorderBrush="Transparent" BorderThickness="3" CornerRadius="10">
+                                <ScrollViewer x:Name="PART_ContentHost" Margin="0,-24" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Edge" Property="BorderBrush" Value="#66F0E4CD"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Edge" Property="BorderBrush" Value="#C79A55"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <t:QuiltProgressConverter x:Key="Sewn"/>
+
+            <!-- A Quick Launch service: a quilt block, bright while it is running -->
+            <DataTemplate x:Key="ServicePatch">
+                <Button Command="{Binding Launch}" Width="242" Height="80" Cursor="Hand" FocusVisualStyle="{StaticResource FocusRing}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle x:Name="Cloth" Fill="#4A3350"/>
+                                <Path x:Name="Corners" Fill="#8D6A38" Data="M0,0 H22 L0,22 Z M242,0 V22 L220,0 Z M242,80 H220 L242,58 Z M0,80 V58 L22,80 Z"/>
+                                <Path x:Name="Stitches" Stroke="#61E9DCC4" StrokeThickness="2" StrokeDashArray="3.5,2.5" Data="M28,6 H214 L236,28 V52 L214,74 H28 L6,52 V28 Z"/>
+                                <Rectangle x:Name="Shade" Fill="White" Opacity="0"/>
+                                <StackPanel Orientation="Horizontal" Margin="32,0,0,0">
+                                    <Path x:Name="Glyph" Data="{Binding Icon}" Fill="#F0E4CD" Width="24" Height="24" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                                    <TextBlock x:Name="Label" Text="{Binding Name}" Foreground="#F0E4CD" FontSize="23" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Key}" Value="disneyplus">
+                                    <Setter TargetName="Cloth" Property="Fill" Value="#2C4A4F"/>
+                                    <Setter TargetName="Corners" Property="Fill" Value="#7D4A5A"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Key}" Value="hbomax">
+                                    <Setter TargetName="Cloth" Property="Fill" Value="#2C4A4F"/>
+                                    <Setter TargetName="Corners" Property="Fill" Value="#7D4A5A"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Key}" Value="peacock">
+                                    <Setter TargetName="Cloth" Property="Fill" Value="#2C4A4F"/>
+                                    <Setter TargetName="Corners" Property="Fill" Value="#7D4A5A"/>
+                                </DataTrigger>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.1"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.2"/>
+                                </Trigger>
+                                <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                    <Setter TargetName="Cloth" Property="Fill" Value="#D3A65E"/>
+                                    <Setter TargetName="Corners" Property="Fill" Value="#F0E4CD"/>
+                                    <Setter TargetName="Stitches" Property="Stroke" Value="#6D4A1C"/>
+                                    <Setter TargetName="Glyph" Property="Fill" Value="#241D2E"/>
+                                    <Setter TargetName="Label" Property="Foreground" Value="#241D2E"/>
+                                </DataTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Viewbox>
+        <Grid Width="1000" Height="668">
+            <!-- The blanket the quilt lies on, and the quilt's binding -->
+            <Canvas IsHitTestVisible="False">
+                <Rectangle Canvas.Left="-4000" Canvas.Top="-4000" Width="9000" Height="9000" Fill="{StaticResource Hatch}"/>
+                <Rectangle Canvas.Left="0" Canvas.Top="0" Width="1000" Height="668" Fill="#553344"/>
+                <Rectangle Canvas.Left="8" Canvas.Top="8" Width="984" Height="652" RadiusX="4" RadiusY="4" Stroke="#66E9DCC4" StrokeThickness="2" StrokeDashArray="3.5,2.5"/>
+                <Rectangle Canvas.Left="16" Canvas.Top="16" Width="968" Height="636" Fill="#241D2E"/>
+            </Canvas>
+
+            <!-- Setup screen -->
+            <Canvas Visibility="{Binding IsSetup, Converter={StaticResource ShowIf}}">
+                <Rectangle Canvas.Left="16" Canvas.Top="16" Width="668" Height="100" Fill="#4A3350"/>
+                <Rectangle Canvas.Left="16" Canvas.Top="16" Width="668" Height="100" Fill="{StaticResource Hatch}"/>
+                <Rectangle Canvas.Left="22" Canvas.Top="22" Width="656" Height="88" RadiusX="3" RadiusY="3" Stroke="#61E9DCC4" StrokeThickness="2" StrokeDashArray="3.5,2.5"/>
+                <Path Fill="#2C4A4F" Data="M684.0 16.0 L784.0 16.0 L784.0 116.0 L684.0 116.0 Z"/>
+                <Path Fill="#C79A55" Data="M709.0 41.0 L759.0 41.0 L759.0 91.0 L709.0 91.0 Z"/>
+                <Path Fill="#C79A55" Data="M709.0 41.0 L709.0 16.0 L734.0 41.0 Z"/>
+                <Path Fill="#C79A55" Data="M759.0 41.0 L759.0 16.0 L734.0 41.0 Z"/>
+                <Path Fill="#C79A55" Data="M759.0 41.0 L784.0 41.0 L759.0 66.0 Z"/>
+                <Path Fill="#C79A55" Data="M759.0 91.0 L784.0 91.0 L759.0 66.0 Z"/>
+                <Path Fill="#C79A55" Data="M759.0 91.0 L759.0 116.0 L734.0 91.0 Z"/>
+                <Path Fill="#C79A55" Data="M709.0 91.0 L709.0 116.0 L734.0 91.0 Z"/>
+                <Path Fill="#C79A55" Data="M709.0 91.0 L684.0 91.0 L709.0 66.0 Z"/>
+                <Path Fill="#C79A55" Data="M709.0 41.0 L684.0 41.0 L709.0 66.0 Z"/>
+                <Path Fill="#7D4A5A" Data="M734.0 46.0 L754.0 66.0 L734.0 86.0 L714.0 66.0 Z"/>
+                <Rectangle Canvas.Left="690" Canvas.Top="22" Width="88" Height="88" RadiusX="3" RadiusY="3" Stroke="#59E9DCC4" StrokeThickness="2" StrokeDashArray="3.5,2.5"/>
+                <Path Fill="#4A3350" Data="M784.0 16.0 L884.0 16.0 L884.0 116.0 L784.0 116.0 Z"/>
+                <Path Fill="#7D4A5A" Data="M784.0 16.0 L834.0 16.0 L834.0 66.0 Z"/>
+                <Path Fill="#7D4A5A" Data="M884.0 16.0 L884.0 66.0 L834.0 66.0 Z"/>
+                <Path Fill="#7D4A5A" Data="M884.0 116.0 L834.0 116.0 L834.0 66.0 Z"/>
+                <Path Fill="#7D4A5A" Data="M784.0 116.0 L784.0 66.0 L834.0 66.0 Z"/>
+                <Path Fill="#333C55" Data="M834.0 16.0 L884.0 16.0 L834.0 66.0 Z"/>
+                <Path Fill="#333C55" Data="M884.0 66.0 L884.0 116.0 L834.0 66.0 Z"/>
+                <Path Fill="#333C55" Data="M834.0 116.0 L784.0 116.0 L834.0 66.0 Z"/>
+                <Path Fill="#333C55" Data="M784.0 66.0 L784.0 16.0 L834.0 66.0 Z"/>
+                <Rectangle Canvas.Left="790" Canvas.Top="22" Width="88" Height="88" RadiusX="3" RadiusY="3" Stroke="#59E9DCC4" StrokeThickness="2" StrokeDashArray="3.5,2.5"/>
+                <Path Fill="#2C4A4F" Data="M884.0 16.0 L984.0 16.0 L984.0 116.0 L884.0 116.0 Z"/>
+                <Path Fill="#8A6242" Data="M884.0 16.0 L984.0 16.0 L984.0 33.5 L884.0 33.5 Z"/>
+                <Path Fill="#8A6242" Data="M966.5 33.5 L984.0 33.5 L984.0 116.0 L966.5 116.0 Z"/>
+                <Path Fill="#4A3350" Data="M901.5 33.5 L966.5 33.5 L966.5 51.0 L901.5 51.0 Z"/>
+                <Path Fill="#4A3350" Data="M949.0 51.0 L966.5 51.0 L966.5 98.5 L949.0 98.5 Z"/>
+                <Path Fill="#C79A55" Data="M919.0 51.0 L949.0 51.0 L949.0 81.0 L919.0 81.0 Z"/>
+                <Rectangle Canvas.Left="890" Canvas.Top="22" Width="88" Height="88" RadiusX="3" RadiusY="3" Stroke="#59E9DCC4" StrokeThickness="2" StrokeDashArray="3.5,2.5"/>
+                <Rectangle Canvas.Left="16" Canvas.Top="116" Width="240" Height="226" Fill="#333C55"/>
+                <Rectangle Canvas.Left="16" Canvas.Top="116" Width="240" Height="226" Fill="{StaticResource Fans}"/>
+                <Rectangle Canvas.Left="22" Canvas.Top="122" Width="228" Height="214" RadiusX="3" RadiusY="3" Stroke="#61E9DCC4" StrokeThickness="2" StrokeDashArray="3.5,2.5"/>
+                <Rectangle Canvas.Left="256" Canvas.Top="116" Width="240" Height="226" Fill="#2C4A4F"/>
+                <Rectangle Canvas.Left="256" Canvas.Top="116" Width="240" Height="226" Fill="{StaticResource Fans}"/>
+                <Rectangle Canvas.Left="262" Canvas.Top="122" Width="228" Height="214" RadiusX="3" RadiusY="3" Stroke="#61E9DCC4" StrokeThickness="2" StrokeDashArray="3.5,2.5"/>
+                <Rectangle Canvas.Left="496" Canvas.Top="116" Width="240" Height="226" Fill="#333C55"/>
+                <Rectangle Canvas.Left="496" Canvas.Top="116" Width="240" Height="226" Fill="{StaticResource Fans}"/>
+                <Rectangle Canvas.Left="502" Canvas.Top="122" Width="228" Height="214" RadiusX="3" RadiusY="3" Stroke="#61E9DCC4" StrokeThickness="2" StrokeDashArray="3.5,2.5"/>
+                <Rectangle Canvas.Left="16" Canvas.Top="342" Width="968" Height="30" Fill="#241D2E"/>
+                <Path Fill="#8A6242" Data="M16.0,342 L40.2,357 L16.0,372 Z M40.2,342 L64.4,357 L40.2,372 Z M64.4,342 L88.6,357 L64.4,372 Z M88.6,342 L112.8,357 L88.6,372 Z M112.8,342 L137.0,357 L112.8,372 Z M137.0,342 L161.2,357 L137.0,372 Z M161.2,342 L185.4,357 L161.2,372 Z M185.4,342 L209.6,357 L185.4,372 Z M209.6,342 L233.8,357 L209.6,372 Z M233.8,342 L258.0,357 L233.8,372 Z M258.0,342 L282.2,357 L258.0,372 Z M282.2,342 L306.4,357 L282.2,372 Z M306.4,342 L330.6,357 L306.4,372 Z M330.6,342 L354.8,357 L330.6,372 Z M354.8,342 L379.0,357 L354.8,372 Z M379.0,342 L403.2,357 L379.0,372 Z M403.2,342 L427.4,357 L403.2,372 Z M427.4,342 L451.6,357 L427.4,372 Z M451.6,342 L475.8,357 L451.6,372 Z M475.8,342 L500.0,357 L475.8,372 Z M500.0,342 L524.2,357 L500.0,372 Z M524.2,342 L548.4,357 L524.2,372 Z M548.4,342 L572.6,357 L548.4,372 Z M572.6,342 L596.8,357 L572.6,372 Z M596.8,342 L621.0,357 L596.8,372 Z M621.0,342 L645.2,357 L621.0,372 Z M645.2,342 L669.4,357 L645.2,372 Z M669.4,342 L693.6,357 L669.4,372 Z M693.6,342 L717.8,357 L693.6,372 Z M717.8,342 L742.0,357 L717.8,372 Z M742.0,342 L766.2,357 L742.0,372 Z M766.2,342 L790.4,357 L766.2,372 Z M790.4,342 L814.6,357 L790.4,372 Z M814.6,342 L838.8,357 L814.6,372 Z M838.8,342 L863.0,357 L838.8,372 Z M863.0,342 L887.2,357 L863.0,372 Z M887.2,342 L911.4,357 L887.2,372 Z M911.4,342 L935.6,357 L911.4,372 Z M935.6,342 L959.8,357 L935.6,372 Z M959.8,342 L984.0,357 L959.8,372 Z"/>
+
+                <StackPanel Canvas.Left="40" Canvas.Top="16" Height="100" Orientation="Horizontal">
+                    <TextBlock Text="Stream Dream" FontSize="46" FontWeight="Bold" Foreground="#F0E4CD" VerticalAlignment="Center"/>
+                    <Button Style="{StaticResource RoundButton}" Command="{Binding ChooseTheme}" Width="48" Height="48" Margin="16,2,0,0"
+                            Background="#C79A55" VerticalAlignment="Center" ToolTip="Change theme" AutomationProperties.Name="Change theme">
+                        <Path Data="{StaticResource ThemeIcon}" Fill="#241D2E" Width="26" Height="26" Stretch="Uniform"/>
+                    </Button>
+                </StackPanel>
+                <TextBlock Canvas.Left="566" Canvas.Top="80" Width="100" Text="{Binding VersionText}" TextAlignment="Right" FontSize="18" FontWeight="SemiBold" Foreground="#DCCFE0">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Style.Triggers>
+                                <!-- The update notice covers this spot -->
+                                <DataTrigger Binding="{Binding IsUpdateVisible}" Value="True">
+                                    <Setter Property="Visibility" Value="Hidden"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <t:StitchedDigits Canvas.Left="16" Canvas.Top="122" Width="240" Height="168" Text="{Binding Hours}" Zoom="1.14" PatchBrush="#333C55" ClothBrush="#CDB68B" ThreadBrush="#8A6A3E" IsHitTestVisible="False"/>
+                <TextBox Style="{StaticResource TimeBox}" Canvas.Left="30" Canvas.Top="126" Text="{Binding Hours, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Hours"/>
+                <TextBlock Canvas.Left="16" Canvas.Top="292" Width="240" Text="Hours" TextAlignment="Center" FontSize="23" FontWeight="SemiBold" Foreground="#F0E4CD"/>
+                <t:StitchedDigits Canvas.Left="256" Canvas.Top="122" Width="240" Height="168" Text="{Binding Minutes}" Zoom="1.14" PatchBrush="#2C4A4F" ClothBrush="#CDB68B" ThreadBrush="#8A6A3E" IsHitTestVisible="False"/>
+                <TextBox Style="{StaticResource TimeBox}" Canvas.Left="270" Canvas.Top="126" Text="{Binding Minutes, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Minutes"/>
+                <TextBlock Canvas.Left="256" Canvas.Top="292" Width="240" Text="Minutes" TextAlignment="Center" FontSize="23" FontWeight="SemiBold" Foreground="#F0E4CD"/>
+                <t:StitchedDigits Canvas.Left="496" Canvas.Top="122" Width="240" Height="168" Text="{Binding Seconds}" Zoom="1.14" PatchBrush="#333C55" ClothBrush="#CDB68B" ThreadBrush="#8A6A3E" IsHitTestVisible="False"/>
+                <TextBox Style="{StaticResource TimeBox}" Canvas.Left="510" Canvas.Top="126" Text="{Binding Seconds, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Seconds"/>
+                <TextBlock Canvas.Left="496" Canvas.Top="292" Width="240" Text="Seconds" TextAlignment="Center" FontSize="23" FontWeight="SemiBold" Foreground="#F0E4CD"/>
+
+                <Button Style="{StaticResource Patch}" Canvas.Left="736" Canvas.Top="116" Width="248" Height="226" Command="{Binding Start}" Background="#7D4A5A" Tag="{StaticResource Dots}" Foreground="#F0E4CD" FontSize="34">
+                    <Canvas Width="248" Height="226">
+                        <Path Fill="#4A3350" Data="M124,8 L240,113 L124,218 L8,113 Z"/>
+                        <Path Stroke="#73E9DCC4" StrokeThickness="2" StrokeDashArray="3.5,2.5" Data="M124,20 L227,113 L124,206 L21,113 Z"/>
+                        <Path Fill="#C79A55" Stroke="#C79A55" StrokeThickness="10" StrokeLineJoin="Round" Data="M106,44 L148,70 L106,96 Z"/>
+                        <Path Stroke="#6D4A1C" StrokeThickness="2.5" StrokeDashArray="2.4,1.6" Data="M109,52 L138,70 L109,88 Z"/>
+                        <TextBlock Canvas.Top="110" Width="248" Text="Start" TextAlignment="Center"/>
+                    </Canvas>
+                </Button>
+                <Button Style="{StaticResource Patch}" Canvas.Left="16" Canvas.Top="372" Width="242" Height="78" Background="#46533C" Tag="{StaticResource Dots}" Command="{Binding StartPreset}" CommandParameter="0,30,0" Foreground="#F0E4CD" FontSize="26" Content="30 min"/>
+                <Button Style="{StaticResource Patch}" Canvas.Left="258" Canvas.Top="372" Width="242" Height="78" Background="#7D4A5A" Tag="{StaticResource Ticking}" Command="{Binding StartPreset}" CommandParameter="1,0,0" Foreground="#F0E4CD" FontSize="26" Content="1 hour"/>
+                <Button Style="{StaticResource Patch}" Canvas.Left="500" Canvas.Top="372" Width="242" Height="78" Background="#46533C" Tag="{StaticResource Dots}" Command="{Binding StartPreset}" CommandParameter="1,30,0" Foreground="#F0E4CD" FontSize="26" Content="1.5 hours"/>
+                <Button Style="{StaticResource Patch}" Canvas.Left="742" Canvas.Top="372" Width="242" Height="78" Background="#7D4A5A" Tag="{StaticResource Ticking}" Command="{Binding StartPreset}" CommandParameter="2,0,0" Foreground="#F0E4CD" FontSize="26" Content="2 hours"/>
+                <!-- Update notice -->
+                <Border Canvas.Left="490" Canvas.Top="38" Width="482" Height="56" CornerRadius="14" Background="#F0E4CD" Visibility="{Binding IsUpdateVisible, Converter={StaticResource ShowIf}}">
+                    <DockPanel Margin="16,6,6,6">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource PlainButton}" Command="{Binding ApplyUpdate}" Content="{Binding UpdateActionText}"
+                                Background="#241D2E" Foreground="#F0E4CD" FontSize="18" Padding="14,0"/>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource PlainButton}" Command="{Binding DismissUpdate}" Content="Later"
+                                Background="Transparent" Foreground="#241D2E" FontSize="18" Padding="12,0"/>
+                        <TextBlock Text="{Binding UpdateShortMessage}" Foreground="#241D2E" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                </Border>
+            </Canvas>
+
+            <!-- Countdown screen -->
+            <Canvas Visibility="{Binding IsCountdown, Converter={StaticResource ShowIf}}" IsEnabled="{Binding IsInteractive}">
+                <Grid Canvas.Left="36" Canvas.Top="16" Width="928" Height="56">
+                    <TextBlock FontSize="26" FontWeight="SemiBold" Foreground="#F0E4CD" VerticalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="Tucked in and off to sleep in"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                        <Setter Property="Text" Value="Paused"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock FontSize="26" FontWeight="SemiBold" Foreground="#F0E4CD" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="{Binding EndTimeText, StringFormat=Lights out at {0}}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                        <Setter Property="Text" Value=""/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+                <Rectangle Canvas.Left="16" Canvas.Top="72" Width="968" Height="244" Fill="#262D42"/>
+                <Rectangle Canvas.Left="16" Canvas.Top="72" Width="968" Height="244" Fill="{StaticResource Fans}"/>
+                <Rectangle Canvas.Left="22" Canvas.Top="78" Width="956" Height="232" RadiusX="3" RadiusY="3" Stroke="#61E9DCC4" StrokeThickness="2" StrokeDashArray="3.5,2.5"/>
+                <t:StitchedDigits Canvas.Left="16" Canvas.Top="72" Width="968" Height="244" Zoom="1.72" PatchBrush="#262D42" AutomationProperties.Name="{Binding CountdownText}">
+                    <t:StitchedDigits.Style>
+                        <Style TargetType="{x:Type t:StitchedDigits}">
+                            <Setter Property="Text" Value="{Binding CountdownText}"/>
+                            <Setter Property="ClothBrush" Value="#CDB68B"/>
+                            <Setter Property="ThreadBrush" Value="#8A6A3E"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasHours}" Value="True">
+                                    <Setter Property="Text">
+                                        <Setter.Value>
+                                            <MultiBinding StringFormat="{}{0}:{1}:{2}">
+                                                <Binding Path="HoursPart"/>
+                                                <Binding Path="MinutesPart"/>
+                                                <Binding Path="SecondsPart"/>
+                                            </MultiBinding>
+                                        </Setter.Value>
+                                    </Setter>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                    <Setter Property="ClothBrush" Value="#7E7A86"/>
+                                    <Setter Property="ThreadBrush" Value="#4B4856"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </t:StitchedDigits.Style>
+                </t:StitchedDigits>
+
+                <!-- Progress: triangles gain their colour as the needle passes -->
+                <Canvas Canvas.Left="16" Canvas.Top="316">
+                    <Path Fill="#3A3048" Data="{Binding RemainingFraction, Converter={StaticResource Sewn}, ConverterParameter=empty}"/>
+                    <Path Fill="#C79A55" Data="{Binding RemainingFraction, Converter={StaticResource Sewn}, ConverterParameter=gold}"/>
+                    <Path Fill="#7D4A5A" Data="{Binding RemainingFraction, Converter={StaticResource Sewn}, ConverterParameter=rose}"/>
+                    <Line X1="0" Y1="25" Y2="25" X2="{Binding RemainingFraction, Converter={StaticResource Sewn}, ConverterParameter=needle}" Stroke="#F0E4CD" StrokeThickness="3" StrokeDashArray="3,2"/>
+                    <Canvas Canvas.Left="{Binding RemainingFraction, Converter={StaticResource Sewn}, ConverterParameter=needle}" Canvas.Top="25">
+                        <Path Stroke="#F0E4CD" StrokeThickness="3" Data="M0,0 C10,-14 22,12 34,0"/>
+                        <Path Fill="#CFD3DC" Data="M30,-5 H84 L104,0 L84,5 H30 A5,5 0 0 1 30,-5 Z"/>
+                        <Path Stroke="#241D2E" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M34,0 H46"/>
+                    </Canvas>
+                </Canvas>
+
+                <Button Style="{StaticResource Patch}" Canvas.Left="16" Canvas.Top="366" Width="363" Height="84" Background="#8D6A38" Tag="{StaticResource Ticking}" Command="{Binding TogglePause}" Foreground="#FFF6E2" FontSize="30">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="20" Height="24" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,14,0">
+                            <Path.Style>
+                                <Style TargetType="Path">
+                                    <Setter Property="Data" Value="{StaticResource PauseGlyph}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                            <Setter Property="Data" Value="{StaticResource PlayGlyph}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Path.Style>
+                        </Path>
+                        <TextBlock Text="{Binding PauseButtonText}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource Patch}" Canvas.Left="379" Canvas.Top="366" Width="242" Height="84" Background="#46533C" Tag="{StaticResource Dots}" Command="{Binding Add30Min}" Foreground="#F0E4CD" FontSize="28" Content="+ 30 min"/>
+                <Button Style="{StaticResource Patch}" Canvas.Left="621" Canvas.Top="366" Width="363" Height="84" Background="#7D4A5A" Tag="{StaticResource Hatch}" Command="{Binding Stop}" Foreground="#F0E4CD" FontSize="30">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource StopGlyph}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="18" Height="18" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                        <TextBlock Text="Stop timer" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Canvas>
+
+            <!-- Quick Launch, on both screens -->
+            <Canvas IsEnabled="{Binding IsInteractive}">
+                <Grid Canvas.Left="36" Canvas.Top="450" Height="42">
+                    <TextBlock Text="Quick Launch" FontSize="24" FontWeight="SemiBold" Foreground="#F0E4CD" VerticalAlignment="Center"/>
+                </Grid>
+                <!-- A cat asleep on the last patch -->
+                <Canvas Canvas.Left="742" Canvas.Top="572" IsHitTestVisible="False">
+                    <Rectangle Width="242" Height="80" Fill="#3A2A42"/>
+                    <Rectangle Width="242" Height="80" Fill="{StaticResource Ticking}"/>
+                    <Canvas Canvas.Left="0" Canvas.Top="-3">
+                        <Path Fill="#CDBB98" Data="M52,82 C46,44 86,24 134,26 C182,28 208,50 202,82 Z"/>
+                        <Path Fill="#CDBB98" Data="M60,82 C40,82 34,58 50,50 L48,34 L64,43 C74,40 84,42 90,46 L106,40 L102,58 C108,74 96,82 82,82 Z"/>
+                        <Path Stroke="#33283A" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M60,62 q5,5 10,0 M82,62 q5,5 10,0 M74,70 h5"/>
+                        <Path Stroke="#A8683A" StrokeThickness="7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M200,78 C222,84 216,60 200,66 M134,30 V44 M152,32 V46 M170,38 V50"/>
+                    </Canvas>
+                </Canvas>
+                <ItemsControl Canvas.Left="16" Canvas.Top="492" Width="968" Focusable="False" ItemsSource="{Binding Services}" ItemTemplate="{StaticResource ServicePatch}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="4"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </Canvas>
+        </Grid>
+    </Viewbox>
+</UserControl>

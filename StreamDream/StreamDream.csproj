@@ -21,7 +21,7 @@
 
     <!-- App version. The updater compares it with the latest GitHub release tag (vX.Y.Z), so
          bump it for every release; release.ps1 tags the release from this value. -->
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
   </PropertyGroup>
 
   <!-- Keep this PC's folder path out of Release exes: the compiler records the .pdb path and
@@ -33,10 +33,12 @@
 
   <ItemGroup>
     <Content Include="StreamDreamIcon.ico" />
-    <!-- Theme fonts (SIL Open Font License, texts alongside) and picker previews -->
+    <!-- Theme fonts (open licences, texts alongside), picker previews and Bedtime Quest's pixel art -->
     <Resource Include="Fonts\*.ttf" />
     <Resource Include="Fonts\OFL-*.txt" />
+    <Resource Include="Fonts\LICENSE-*.txt" />
     <Resource Include="Themes\Previews\*.png" />
+    <Resource Include="Themes\Quest\*.png" />
   </ItemGroup>
 
 </Project>
