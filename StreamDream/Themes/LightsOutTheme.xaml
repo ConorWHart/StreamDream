@@ -1,0 +1,310 @@
+<UserControl x:Class="StreamDream.Themes.LightsOutTheme"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:StreamDream.Themes"
+             FontFamily="pack://application:,,,/Fonts/#Fredoka, Segoe UI"
+             Background="#1B3A78">
+    <!-- Drawn on a fixed 1000x668 canvas that scales with the window. The scenery runs far past
+         the canvas edges so wide or tall windows are filled too. -->
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ThemeResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="FocusRing">
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Border Margin="-6" BorderBrush="White" BorderThickness="3" CornerRadius="14"/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="BigButton" TargetType="Button">
+                <Setter Property="FontSize" Value="20"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="Face" Background="{TemplateBinding Background}" CornerRadius="30">
+                                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Margin="{TemplateBinding Padding}"/>
+                                </Border>
+                                <Border x:Name="Shade" Background="White" Opacity="0" CornerRadius="30" IsHitTestVisible="False"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.14"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Background" Value="Black"/>
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.15"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="TimeBox" TargetType="TextBox">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="#122A5C"/>
+                <Setter Property="CaretBrush" Value="#122A5C"/>
+                <Setter Property="SelectionBrush" Value="#7FA3E0"/>
+                <Setter Property="FontSize" Value="60"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="MaxLength" Value="2"/>
+                <Setter Property="t:SelectAllOnFocus.IsEnabled" Value="True"/>
+                <Setter Property="Width" Value="104"/>
+                <Setter Property="Height" Value="96"/>
+                <Setter Property="Background" Value="#FFFAF0"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="22">
+                                <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <t:RingDashConverter x:Key="RingDash"/>
+
+            <!-- A Quick Launch service: a window in the building, lit while it is running -->
+            <DataTemplate x:Key="ServiceWindow">
+                <Button Command="{Binding Launch}" Width="174" Height="112" Margin="0,0,14,14" Cursor="Hand" FocusVisualStyle="{StaticResource FocusRing}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Frame" Background="#1D3A75" BorderBrush="#35568F" BorderThickness="4" CornerRadius="10,10,4,4">
+                                <Grid>
+                                    <Border x:Name="Shade" Background="White" Opacity="0"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <Path x:Name="Glyph" Data="{Binding Icon}" Fill="#A9C8FF" Width="24" Height="24" Stretch="Uniform" Margin="0,0,0,8"/>
+                                        <TextBlock x:Name="Label" Text="{Binding Name}" Foreground="#E6EEFF" FontSize="20" FontWeight="Medium" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.1"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.2"/>
+                                </Trigger>
+                                <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                    <Setter TargetName="Frame" Property="Background" Value="#FFD36B"/>
+                                    <Setter TargetName="Frame" Property="BorderBrush" Value="#FFF0C2"/>
+                                    <Setter TargetName="Glyph" Property="Fill" Value="#122A5C"/>
+                                    <Setter TargetName="Label" Property="Foreground" Value="#122A5C"/>
+                                </DataTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Viewbox>
+        <Grid Width="1000" Height="668">
+            <!-- Night scene -->
+            <Canvas IsHitTestVisible="False">
+                <Rectangle Canvas.Left="-4000" Canvas.Top="-4000" Width="9000" Height="4301" Fill="#1B3A78"/>
+                <Rectangle Canvas.Left="-4000" Canvas.Top="300" Width="9000" Height="131" Fill="#25498E"/>
+                <Rectangle Canvas.Left="-4000" Canvas.Top="430" Width="9000" Height="600" Fill="#3159A3"/>
+                <Path Fill="#CFE0FF" Data="M38,150 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M59.5,420 a2.5,2.5 0 1 0 5,0 a2.5,2.5 0 1 0 -5,0 M118.5,110 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0 M378.5,64 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0 M452.5,30 a2.5,2.5 0 1 0 5,0 a2.5,2.5 0 1 0 -5,0 M518,96 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M528.5,250 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0 M513,410 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M26.5,300 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0 M698,30 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M848.5,44 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0 M973,120 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M983.5,330 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0 M418.8,22 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M538.8,170 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M-62,60 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M-141.5,210 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0 M-212.5,90 a2.5,2.5 0 1 0 5,0 a2.5,2.5 0 1 0 -5,0 M-291.5,330 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0 M-351.5,40 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0 M-422,190 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M1038,60 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M1098.5,240 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0 M1167.5,110 a2.5,2.5 0 1 0 5,0 a2.5,2.5 0 1 0 -5,0 M1238.5,350 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0 M1308.5,50 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0 M1388,200 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0"/>
+                <!-- Skyline and hills -->
+                <Path Fill="#234383" Data="M-4000,700 V480 H-420 V430 H-360 V470 H-300 V410 H-230 V450 H-150 V425 H-90 V470 H46 V440 H100 V490 H150 V420 H170 V400 H186 V420 H214 V500 H330 V452 H400 V480 H452 V430 H520 V500 H990 V440 H1060 V480 H1120 V415 H1190 V460 H1280 V430 H1350 V475 H5000 V700 Z"/>
+                <Path Fill="#122A5C" Data="M-4000,560 H-300 C-200,560 -120,570 0,540 C120,500 260,500 380,535 C480,562 560,540 640,520 C800,500 960,520 1080,545 C1180,565 1240,555 1320,550 H5000 V5000 H-4000 Z"/>
+                <!-- Moon -->
+                <Ellipse Canvas.Left="80" Canvas.Top="81" Width="410" Height="410">
+                    <Ellipse.Style>
+                        <Style TargetType="Ellipse">
+                            <Setter Property="Fill" Value="#F6E8BD"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                    <Setter Property="Fill" Value="#B9C3DC"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Ellipse.Style>
+                </Ellipse>
+                <Path Data="M134,205 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 M403,215 a17,17 0 1 0 34,0 a17,17 0 1 0 -34,0 M365,405 a30,30 0 1 0 60,0 a30,30 0 1 0 -60,0 M165,390 a15,15 0 1 0 30,0 a15,15 0 1 0 -30,0 M241,118 a14,14 0 1 0 28,0 a14,14 0 1 0 -28,0">
+                    <Path.Style>
+                        <Style TargetType="Path">
+                            <Setter Property="Fill" Value="#ECD9A0"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                    <Setter Property="Fill" Value="#A9B5D2"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Path.Style>
+                </Path>
+                <!-- Ring around the moon that shrinks as time runs out. 172 = circumference / thickness -->
+                <Canvas Visibility="{Binding IsCountdown, Converter={StaticResource ShowIf}}">
+                    <Ellipse Canvas.Left="62" Canvas.Top="63" Width="446" Height="446" Stroke="#122A5C" StrokeThickness="8"/>
+                    <Ellipse Canvas.Left="62" Canvas.Top="63" Width="446" Height="446" Stroke="#FFD36B" StrokeThickness="8" StrokeDashCap="Round"
+                             StrokeDashArray="{Binding RemainingFraction, Converter={StaticResource RingDash}, ConverterParameter=172.002}"
+                             RenderTransformOrigin="0.5,0.5">
+                        <Ellipse.RenderTransform>
+                            <RotateTransform Angle="-90"/>
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                </Canvas>
+                <!-- Building -->
+                <Path Fill="#0C1D42" Data="M566,5000 V84 H584 V72 H954 V84 H972 V5000 Z"/>
+                <Rectangle Canvas.Left="566" Canvas.Top="84" Width="406" Height="8" Fill="#35568F"/>
+                <!-- Someone asleep in the last window -->
+                <Canvas Canvas.Left="776" Canvas.Top="520">
+                    <Border Width="174" Height="112" CornerRadius="10,10,4,4" Background="#1D3A75" BorderBrush="#35568F" BorderThickness="4"/>
+                    <Path Fill="#3F6ABB" Data="M4,84 C30,66 70,72 90,80 C120,70 150,72 170,84 V106 H4 Z"/>
+                    <Ellipse Canvas.Left="50" Canvas.Top="41" Width="64" Height="54" Fill="#F3E7C4"/>
+                    <Path Fill="#C8506A" Data="M50,62 C50,34 78,22 106,30 C126,36 134,52 138,66 C126,54 116,52 110,56 C92,46 68,48 50,62 Z"/>
+                    <Ellipse Canvas.Left="132" Canvas.Top="62" Width="14" Height="14" Fill="White"/>
+                    <Path Stroke="#122A5C" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M66,70 q5,5 10,0 M88,70 q5,5 10,0"/>
+                    <Path Fill="#5C86D6" Data="M4,92 C40,78 130,78 170,92 V108 H4 Z"/>
+                </Canvas>
+            </Canvas>
+
+            <!-- Setup screen -->
+            <Canvas Visibility="{Binding IsSetup, Converter={StaticResource ShowIf}}">
+                <StackPanel Canvas.Left="28" Canvas.Top="10">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Stream Dream" FontSize="34" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
+                        <Button Style="{StaticResource BigButton}" Command="{Binding ChooseTheme}" Width="40" Height="40" Margin="14,2,0,0"
+                                Background="#3F6ABB" Foreground="White" VerticalAlignment="Center"
+                                ToolTip="Change theme" AutomationProperties.Name="Change theme">
+                            <Path Data="{StaticResource ThemeIcon}" Fill="White" Width="22" Height="22" Stretch="Uniform"/>
+                        </Button>
+                    </StackPanel>
+                    <TextBlock Text="Digital wellness timer" FontSize="16" Foreground="#CFE0FF"/>
+                </StackPanel>
+
+                <StackPanel Canvas.Left="80" Canvas.Top="126" Width="410" TextElement.Foreground="#122A5C">
+                    <TextBlock Text="Lights out in" FontSize="26" FontWeight="Medium" HorizontalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,14,0,16">
+                        <StackPanel Margin="0,0,10,0">
+                            <TextBox Style="{StaticResource TimeBox}" Text="{Binding Hours, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Hours"/>
+                            <TextBlock Text="hr" FontSize="18" FontWeight="Medium" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,10,0">
+                            <TextBox Style="{StaticResource TimeBox}" Text="{Binding Minutes, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Minutes"/>
+                            <TextBlock Text="min" FontSize="18" FontWeight="Medium" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <StackPanel Margin="0">
+                            <TextBox Style="{StaticResource TimeBox}" Text="{Binding Seconds, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Seconds"/>
+                            <TextBlock Text="sec" FontSize="18" FontWeight="Medium" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Button Style="{StaticResource BigButton}" Command="{Binding Start}" Width="190" Height="60" Background="#122A5C" Foreground="White" FontSize="24" HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource PlayGlyph}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="14" Height="17" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBlock Text="Start"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <UniformGrid Canvas.Left="28" Canvas.Top="552" Width="524" Columns="4">
+                    <Button Style="{StaticResource BigButton}" Command="{Binding StartPreset}" CommandParameter="0,30,0" Margin="0,0,10,0" Height="60" Background="#3F6ABB" Foreground="White" Content="30 min"/>
+                    <Button Style="{StaticResource BigButton}" Command="{Binding StartPreset}" CommandParameter="1,0,0" Margin="0,0,10,0" Height="60" Background="#3F6ABB" Foreground="White" Content="1 hour"/>
+                    <Button Style="{StaticResource BigButton}" Command="{Binding StartPreset}" CommandParameter="1,30,0" Margin="0,0,10,0" Height="60" Background="#3F6ABB" Foreground="White" Content="1.5 hours"/>
+                    <Button Style="{StaticResource BigButton}" Command="{Binding StartPreset}" CommandParameter="2,0,0" Margin="0,0,10,0" Height="60" Background="#3F6ABB" Foreground="White" Content="2 hours"/>
+                </UniformGrid>
+                <TextBlock Canvas.Left="28" Canvas.Top="634" Text="{Binding VersionText}" FontSize="14" Foreground="#A9C1F0"/>
+            </Canvas>
+
+            <!-- Countdown screen -->
+            <Canvas Visibility="{Binding IsCountdown, Converter={StaticResource ShowIf}}" IsEnabled="{Binding IsInteractive}">
+                <Grid Canvas.Left="80" Canvas.Top="81" Width="410" Height="410">
+                    <TextBlock FontSize="26" FontWeight="Medium" Foreground="#122A5C" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,113,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="Lights out in"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                        <Setter Property="Text" Value="Paused"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Text="{Binding CountdownText}" Foreground="#122A5C" FontFamily="pack://application:,,,/Fonts/#Fredoka Digits, Segoe UI" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,8,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontSize" Value="128"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasHours}" Value="True">
+                                        <Setter Property="FontSize" Value="90"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+                <StackPanel Canvas.Left="28" Canvas.Top="568" Orientation="Horizontal">
+                    <Button Style="{StaticResource BigButton}" Command="{Binding TogglePause}" Width="176" Height="68" Margin="0,0,12,0" Background="#FFD36B" Foreground="#122A5C">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="14" Height="17" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,12,0">
+                                <Path.Style>
+                                    <Style TargetType="Path">
+                                        <Setter Property="Data" Value="{StaticResource PauseGlyph}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                                <Setter Property="Data" Value="{StaticResource PlayGlyph}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Path.Style>
+                            </Path>
+                            <TextBlock Text="{Binding PauseButtonText}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource BigButton}" Command="{Binding Add30Min}" Width="140" Height="68" Margin="0,0,12,0" Background="#3F6ABB" Foreground="White" Content="+ 30 min"/>
+                    <Button Style="{StaticResource BigButton}" Command="{Binding Stop}" Width="174" Height="68" Background="White" Foreground="#122A5C">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource StopGlyph}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBlock Text="Stop timer"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Canvas>
+
+            <!-- Quick Launch, on both screens -->
+            <Canvas IsEnabled="{Binding IsInteractive}">
+                <TextBlock Canvas.Left="566" Canvas.Top="98" Width="406" Text="Quick Launch" TextAlignment="Center" FontSize="24" FontWeight="Medium" Foreground="White"/>
+                <ItemsControl Canvas.Left="588" Canvas.Top="142" Width="376" Focusable="False" ItemsSource="{Binding Services}" ItemTemplate="{StaticResource ServiceWindow}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="2"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </Canvas>
+
+            <Canvas Visibility="{Binding IsSetup, Converter={StaticResource ShowIf}}">
+                <!-- Update notice -->
+                <Border Canvas.Left="566" Canvas.Top="8" Width="406" Height="56" CornerRadius="14" Background="White" Visibility="{Binding IsUpdateVisible, Converter={StaticResource ShowIf}}">
+                    <DockPanel Margin="16,6,6,6">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource BigButton}" Command="{Binding ApplyUpdate}" Content="{Binding UpdateActionText}"
+                                Background="#122A5C" Foreground="White" FontSize="16" Padding="12,0"/>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource BigButton}" Command="{Binding DismissUpdate}" Content="Later"
+                                Background="Transparent" BorderBrush="Transparent" Foreground="#122A5C" FontSize="16" Padding="10,0"/>
+                        <TextBlock Text="{Binding UpdateShortMessage}" Foreground="#122A5C" FontSize="16" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                </Border>
+            </Canvas>
+        </Grid>
+    </Viewbox>
+</UserControl>

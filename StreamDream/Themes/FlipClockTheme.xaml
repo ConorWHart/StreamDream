@@ -1,0 +1,293 @@
+<UserControl x:Class="StreamDream.Themes.FlipClockTheme"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:StreamDream.Themes"
+             FontFamily="pack://application:,,,/Fonts/#BarlowCondensed, Segoe UI"
+             Background="#9E2B20">
+    <!-- Drawn on a fixed 1000x668 canvas that scales with the window. -->
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ThemeResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="FocusRing">
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Border Margin="-6" BorderBrush="White" BorderThickness="3" CornerRadius="12"/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="BigButton" TargetType="Button">
+                <Setter Property="FontSize" Value="28"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+                <!-- BorderBrush is the key's darker side, visible below its face -->
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border Background="{TemplateBinding BorderBrush}" CornerRadius="8" Margin="0,6,0,0"/>
+                                <Border x:Name="Face" Background="{TemplateBinding Background}" CornerRadius="8" Margin="0,0,0,6">
+                                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Margin="{TemplateBinding Padding}"/>
+                                </Border>
+                                <Border x:Name="Shade" Background="White" Opacity="0" CornerRadius="8" IsHitTestVisible="False" Margin="0,0,0,6"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Shade" Property="Opacity" Value="0.14"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Face" Property="Margin" Value="0,4,0,2"/>
+                                    <Setter TargetName="Shade" Property="Margin" Value="0,4,0,2"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="TimeBox" TargetType="TextBox">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="#F7EAD0"/>
+                <Setter Property="CaretBrush" Value="#F7EAD0"/>
+                <Setter Property="SelectionBrush" Value="#8A6A4A"/>
+                <Setter Property="FontSize" Value="216"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="MaxLength" Value="2"/>
+                <Setter Property="t:SelectAllOnFocus.IsEnabled" Value="True"/>
+                <Setter Property="Width" Value="286"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+                <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="0">
+                                <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="Digits" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="#F7EAD0"/>
+                <Setter Property="FontSize" Value="216"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Width" Value="286"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+                <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                        <Setter Property="Foreground" Value="#A08F78"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- One flip card: the number goes in as content, the split is drawn over it -->
+            <Style x:Key="FlipCard" TargetType="ContentControl">
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="Margin" Value="8,0"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ContentControl">
+                            <StackPanel>
+                                <Grid Width="286" Height="218" ClipToBounds="True">
+                                    <Border Background="#2D2523" CornerRadius="12"/>
+                                    <Canvas>
+                                        <ContentPresenter Canvas.Top="-31"/>
+                                    </Canvas>
+                                    <Border Background="White" Opacity="0.06" CornerRadius="12,12,0,0" Height="109" VerticalAlignment="Top" IsHitTestVisible="False"/>
+                                    <Rectangle Fill="#120C0B" Height="4" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                </Grid>
+                                <TextBlock Text="{TemplateBinding Tag}" FontSize="20" Foreground="#D9C7A6" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- A Quick Launch service: a key that stays pressed and lights up while it is running -->
+            <DataTemplate x:Key="ServiceKey">
+                <Button Command="{Binding Launch}" Height="100" Margin="3,0" Cursor="Hand" FocusVisualStyle="{StaticResource FocusRing}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="Side" Background="#B99F6C" CornerRadius="4,4,10,10" Margin="0,6,0,0"/>
+                                <Border x:Name="Face" Background="#ECDCB8" CornerRadius="4,4,10,10" Margin="0,0,0,6">
+                                    <Grid>
+                                        <Border x:Name="Lamp" Background="#A58D62" Width="44" Height="8" CornerRadius="4" VerticalAlignment="Top" Margin="0,10,0,0"/>
+                                        <Path Data="{Binding Icon}" Fill="#2A1512" Width="21" Height="21" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,0,4"/>
+                                        <TextBlock Text="{Binding Name}" Foreground="#2A1512" FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,6"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Face" Property="Background" Value="#F6E9CC"/>
+                                </Trigger>
+                                <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                    <Setter TargetName="Face" Property="Background" Value="#F2A52B"/>
+                                    <Setter TargetName="Side" Property="Background" Value="#B06F0F"/>
+                                    <Setter TargetName="Lamp" Property="Background" Value="#FFF6D8"/>
+                                    <Setter TargetName="Face" Property="Margin" Value="0,4,0,2"/>
+                                </DataTrigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Face" Property="Margin" Value="0,4,0,2"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Viewbox>
+        <Grid Width="1000" Height="668">
+            <!-- Speaker slats -->
+            <Canvas IsHitTestVisible="False">
+                <Path Canvas.Left="718" Canvas.Top="20" Stroke="#6F1B14" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Data="M3,4 H247 M3,13 H247 M3,22 H247 M3,31 H247 M3,40 H247"/>
+            </Canvas>
+
+            <!-- Header -->
+            <Canvas>
+                <StackPanel Canvas.Left="32" Canvas.Top="16" Orientation="Horizontal" Visibility="{Binding IsSetup, Converter={StaticResource ShowIf}}">
+                    <TextBlock Text="Stream Dream" FontSize="42" FontWeight="Bold" Foreground="#FFF1DC"/>
+                    <Button Style="{StaticResource BigButton}" Command="{Binding ChooseTheme}" Width="40" Height="44" Margin="16,4,0,0"
+                            Background="#6F1B14" BorderBrush="#4E110C" Foreground="#FFF1DC" VerticalAlignment="Center"
+                            ToolTip="Change theme" AutomationProperties.Name="Change theme">
+                        <Path Data="{StaticResource ThemeIcon}" Fill="#FFF1DC" Width="22" Height="22" Stretch="Uniform"/>
+                    </Button>
+                    <TextBlock Text="{Binding VersionText, StringFormat='Digital wellness timer, {0}'}" FontSize="22" Foreground="#FFF1DC" VerticalAlignment="Bottom" Margin="16,0,0,6"/>
+                </StackPanel>
+                <StackPanel Canvas.Left="32" Canvas.Top="16" Orientation="Horizontal" Visibility="{Binding IsCountdown, Converter={StaticResource ShowIf}}">
+                    <TextBlock Text="Stream Dream" FontSize="42" FontWeight="Bold" Foreground="#FFF1DC"/>
+                    <TextBlock FontSize="22" Foreground="#FFF1DC" VerticalAlignment="Bottom" Margin="16,0,0,6">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="Timer running"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                        <Setter Property="Text" Value="Paused"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </Canvas>
+
+            <!-- Clock face -->
+            <Border Margin="32,82,32,0" Height="280" VerticalAlignment="Top" Background="#17100F" BorderBrush="#C4483A" BorderThickness="0,0,0,4" CornerRadius="20">
+                <Grid Margin="0,16,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Visibility="{Binding IsSetup, Converter={StaticResource ShowIf}}">
+                        <ContentControl Style="{StaticResource FlipCard}" Tag="Hours">
+                            <TextBox Style="{StaticResource TimeBox}" Text="{Binding Hours, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Hours"/>
+                        </ContentControl>
+                        <ContentControl Style="{StaticResource FlipCard}" Tag="Minutes">
+                            <TextBox Style="{StaticResource TimeBox}" Text="{Binding Minutes, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Minutes"/>
+                        </ContentControl>
+                        <ContentControl Style="{StaticResource FlipCard}" Tag="Seconds">
+                            <TextBox Style="{StaticResource TimeBox}" Text="{Binding Seconds, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Seconds"/>
+                        </ContentControl>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Visibility="{Binding IsCountdown, Converter={StaticResource ShowIf}}">
+                        <ContentControl Style="{StaticResource FlipCard}" Tag="Hours">
+                            <TextBlock Style="{StaticResource Digits}" Text="{Binding HoursPart}"/>
+                        </ContentControl>
+                        <ContentControl Style="{StaticResource FlipCard}" Tag="Minutes">
+                            <TextBlock Style="{StaticResource Digits}" Text="{Binding MinutesPart}"/>
+                        </ContentControl>
+                        <ContentControl Style="{StaticResource FlipCard}" Tag="Seconds">
+                            <TextBlock Style="{StaticResource Digits}" Text="{Binding SecondsPart}"/>
+                        </ContentControl>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Setup keys -->
+            <Grid Margin="25,382,25,0" Height="84" VerticalAlignment="Top" Visibility="{Binding IsSetup, Converter={StaticResource ShowIf}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="4*"/>
+                    <ColumnDefinition Width="1.6*"/>
+                </Grid.ColumnDefinitions>
+                <UniformGrid Columns="4">
+                    <Button Style="{StaticResource BigButton}" Command="{Binding StartPreset}" CommandParameter="0,30,0" Margin="7,0" Background="#ECDCB8" BorderBrush="#B99F6C" Foreground="#2A1512" Content="30 min"/>
+                    <Button Style="{StaticResource BigButton}" Command="{Binding StartPreset}" CommandParameter="1,0,0" Margin="7,0" Background="#ECDCB8" BorderBrush="#B99F6C" Foreground="#2A1512" Content="1 hour"/>
+                    <Button Style="{StaticResource BigButton}" Command="{Binding StartPreset}" CommandParameter="1,30,0" Margin="7,0" Background="#ECDCB8" BorderBrush="#B99F6C" Foreground="#2A1512" Content="1.5 hours"/>
+                    <Button Style="{StaticResource BigButton}" Command="{Binding StartPreset}" CommandParameter="2,0,0" Margin="7,0" Background="#ECDCB8" BorderBrush="#B99F6C" Foreground="#2A1512" Content="2 hours"/>
+                </UniformGrid>
+                <Button Style="{StaticResource BigButton}" Grid.Column="1" Command="{Binding Start}" Margin="7,0" FontSize="34" Background="#F2A52B" BorderBrush="#B06F0F" Foreground="#2A1512">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource PlayGlyph}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="16" Height="20" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                        <TextBlock Text="Start"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- Countdown keys -->
+            <UniformGrid Margin="25,382,25,0" Height="84" VerticalAlignment="Top" Columns="3" Visibility="{Binding IsCountdown, Converter={StaticResource ShowIf}}" IsEnabled="{Binding IsInteractive}">
+                <Button Style="{StaticResource BigButton}" Command="{Binding TogglePause}" Margin="7,0" Background="#F2A52B" BorderBrush="#B06F0F" Foreground="#2A1512">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="16" Height="18" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,14,0">
+                            <Path.Style>
+                                <Style TargetType="Path">
+                                    <Setter Property="Data" Value="{StaticResource PauseGlyph}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                            <Setter Property="Data" Value="{StaticResource PlayGlyph}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Path.Style>
+                        </Path>
+                        <TextBlock Text="{Binding PauseButtonText}"/>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource BigButton}" Command="{Binding Add30Min}" Margin="7,0" Background="#ECDCB8" BorderBrush="#B99F6C" Foreground="#2A1512" Content="+ 30 min"/>
+                <Button Style="{StaticResource BigButton}" Command="{Binding Stop}" Margin="7,0" Background="#2D2523" BorderBrush="#120C0B" Foreground="#FFF1DC">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource StopGlyph}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                        <TextBlock Text="Stop timer"/>
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+
+            <!-- Quick Launch, on both screens -->
+            <Border Margin="32,486,32,0" Height="158" VerticalAlignment="Top" Background="#17100F" CornerRadius="14" IsEnabled="{Binding IsInteractive}">
+                <Grid Margin="11,8,11,0">
+                    <TextBlock Text="Quick Launch" FontSize="20" Foreground="#FFF1DC" Margin="3,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    <TextBlock Text="A lit key is running now" FontSize="20" Foreground="#D9C7A6" Margin="3,0" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                    <ItemsControl Margin="0,34,0,0" VerticalAlignment="Top" Focusable="False" ItemsSource="{Binding Services}" ItemTemplate="{StaticResource ServiceKey}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Rows="1"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </Grid>
+            </Border>
+
+            <Canvas Visibility="{Binding IsSetup, Converter={StaticResource ShowIf}}">
+                <!-- Update notice -->
+                <Border Canvas.Left="588" Canvas.Top="14" Width="380" Height="56" CornerRadius="14" Background="#FFF1DC" Visibility="{Binding IsUpdateVisible, Converter={StaticResource ShowIf}}">
+                    <DockPanel Margin="16,9,6,3">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource BigButton}" Command="{Binding ApplyUpdate}" Content="{Binding UpdateActionText}"
+                                Background="#2A1512" Foreground="#FFF1DC" FontSize="20" Padding="12,0"/>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource BigButton}" Command="{Binding DismissUpdate}" Content="Later"
+                                Background="Transparent" BorderBrush="Transparent" Foreground="#2A1512" FontSize="20" Padding="10,0"/>
+                        <TextBlock Margin="0,0,0,6" Text="{Binding UpdateShortMessage}" Foreground="#2A1512" FontSize="20" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                </Border>
+            </Canvas>
+        </Grid>
+    </Viewbox>
+</UserControl>

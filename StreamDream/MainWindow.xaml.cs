@@ -1,14 +1,13 @@
-using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows;
-using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
-using System.Windows.Media.Effects;
-using System.Windows.Shapes;
 using System.Windows.Threading;
 using Microsoft.Win32;
+using StreamDream.Themes;
 
 namespace StreamDream
 {
@@ -51,11 +50,17 @@ namespace StreamDream
         [DllImport("ntdll.dll")]
         private static extern int NtQueryInformationProcess(IntPtr processHandle, int processInformationClass, IntPtr processInformation, int processInformationLength, out int returnLength);
 
+        [DllImport("dwmapi.dll")]
+        private static extern int DwmSetWindowAttribute(IntPtr hWnd, int attribute, ref int value, int valueSize);
+
         private delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
 
         private const uint WM_CLOSE = 0x0010;
         private const uint ProcessQueryLimitedInformation = 0x1000;
         private const int ProcessCommandLineInformation = 60;
+        private const int DwmCaptionColor = 35;
+        private const int DwmCaptionTextColor = 36;
+        private const int DwmDefaultColor = -1;
 
         // Quick Launch opens services in Edge with this dedicated profile, so Edge runs them in
         // their own process, separate from the user's everyday Edge windows. Any window that
@@ -71,6 +76,7 @@ namespace StreamDream
         // sleeping PC can't make it drift. While paused, _remainingTime holds the frozen value
         // and _endTimeUtc is recalculated on resume.
         private TimeSpan _remainingTime;
+        private TimeSpan _totalTime;
         private DateTime _endTimeUtc;
         private bool _isPaused = false;
         private bool _isFinishing = false;
@@ -218,9 +224,22 @@ namespace StreamDream
                 linkProtocol: "stremio")
         };
 
+        // What the current theme shows. Themes bind to this and never touch the logic here.
+        private readonly AppState _state;
+        private readonly AppSettings _settings = AppSettings.Load();
+        private ThemeInfo _theme;
+
         public MainWindow()
         {
             InitializeComponent();
+
+            _state = CreateState();
+            DataContext = _state;
+            _theme = ThemeCatalog.Find(_settings.Theme);
+            ThemeHost.Content = _theme.Create();
+            ThemePicker.ThemeChosen += ThemePicker_ThemeChosen;
+            ThemePicker.CloseRequested += (s, e) => CloseThemePicker();
+
             _timer = new DispatcherTimer();
             _timer.Interval = TimeSpan.FromSeconds(1);
             _timer.Tick += Timer_Tick;
@@ -236,9 +255,98 @@ namespace StreamDream
 
             StateChanged += MainWindow_StateChanged;
 
-            VersionTextBlock.Text = $"v{UpdateService.CurrentVersionText}";
             InitializeUpdates();
         }
+
+        private AppState CreateState()
+        {
+            // Names must match what TryGetCanonicalServiceName returns. Icons are 20x20 paths.
+            var services = new[]
+            {
+                new ServiceItem("disneyplus", "Disney+", "M10,1 L12.2,7.8 19,10 12.2,12.2 10,19 7.8,12.2 1,10 7.8,7.8 Z", LaunchService),
+                new ServiceItem("netflix", "Netflix", "M4,2 H8 L12.5,12 V2 H16 V18 H12 L7.5,8 V18 H4 Z", LaunchService),
+                new ServiceItem("hbomax", "HBO Max", "M3,2 H7 V8 H13 V2 H17 V18 H13 V12 H7 V18 H3 Z", LaunchService),
+                new ServiceItem("paramountplus", "Paramount+", "M1,17 L8,4 12,11 14,8 19,17 Z", LaunchService),
+                new ServiceItem("primevideo", "Prime Video", "F0 M4,2 H11 A5.25,5.25 0 0 1 11,12.5 H8 V18 H4 Z M8,5.5 V9 H10.5 A1.75,1.75 0 0 0 10.5,5.5 Z", LaunchService),
+                new ServiceItem("peacock", "Peacock", "M10,4 A6,6 0 1 0 10,16 A6,6 0 1 0 10,4 Z", LaunchService),
+                new ServiceItem("stremio", "Stremio", "M4,2 L17,10 4,18 Z", LaunchService),
+            };
+
+            return new AppState(services)
+            {
+                VersionText = $"v{UpdateService.CurrentVersionText}",
+                Start = new RelayCommand(_ => StartTimer()),
+                StartPreset = new RelayCommand(StartPreset),
+                TogglePause = new RelayCommand(_ => TogglePause()),
+                Add30Min = new RelayCommand(_ => Add30Min()),
+                Stop = new RelayCommand(_ => StopAndReturn()),
+                DismissUpdate = new RelayCommand(_ => _state.IsUpdateVisible = false),
+                ApplyUpdate = new RelayCommand(_ => ApplyUpdate()),
+                ChooseTheme = new RelayCommand(_ => OpenThemePicker()),
+            };
+        }
+
+        #region Themes
+
+        private void OpenThemePicker()
+        {
+            // Keep Tab and Enter from reaching the buttons behind the picker
+            ThemeHost.IsEnabled = false;
+            ThemePicker.Open(_theme.Id);
+        }
+
+        private void CloseThemePicker()
+        {
+            ThemePicker.Visibility = Visibility.Collapsed;
+            ThemeHost.IsEnabled = true;
+        }
+
+        private void ThemePicker_ThemeChosen(object? sender, ThemeInfo theme)
+        {
+            if (theme.Id != _theme.Id)
+            {
+                _theme = theme;
+                ThemeHost.Content = theme.Create();
+                ApplyTitleBarColors();
+
+                _settings.Theme = theme.Id;
+                _settings.Save();
+            }
+
+            CloseThemePicker();
+        }
+
+        protected override void OnPreviewKeyDown(KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape && ThemePicker.IsVisible)
+            {
+                CloseThemePicker();
+                e.Handled = true;
+                return;
+            }
+
+            base.OnPreviewKeyDown(e);
+        }
+
+        protected override void OnSourceInitialized(EventArgs e)
+        {
+            base.OnSourceInitialized(e);
+            ApplyTitleBarColors();
+        }
+
+        private void ApplyTitleBarColors()
+        {
+            // Windows 11 only. Older versions return an error code, which is fine to ignore.
+            static int ToColorRef(Color? color) => color is Color c ? c.R | (c.G << 8) | (c.B << 16) : DwmDefaultColor;
+
+            IntPtr handle = new WindowInteropHelper(this).Handle;
+            int caption = ToColorRef(_theme.CaptionColor);
+            int text = ToColorRef(_theme.CaptionTextColor);
+            DwmSetWindowAttribute(handle, DwmCaptionColor, ref caption, sizeof(int));
+            DwmSetWindowAttribute(handle, DwmCaptionTextColor, ref text, sizeof(int));
+        }
+
+        #endregion
 
         #region Updates
 
@@ -289,7 +397,8 @@ namespace StreamDream
 
                 _updateInstalled = true;
                 _updateCheckTimer?.Stop();
-                ShowUpdateBanner($"Stream Dream {update.Version.ToString(3)} is installed. Restart to start using it.", "Restart now", null);
+                ShowUpdateBanner($"Stream Dream {update.Version.ToString(3)} is installed. Restart to start using it.",
+                    $"Version {update.Version.ToString(3)} is installed", "Restart now", null);
             }
             catch (Exception ex)
             {
@@ -301,7 +410,8 @@ namespace StreamDream
                 if (update != null)
                 {
                     _updateCheckTimer?.Stop();
-                    ShowUpdateBanner($"Stream Dream {update.Version.ToString(3)} is available but couldn't be installed automatically.", "Download", update.ReleasePageUrl);
+                    ShowUpdateBanner($"Stream Dream {update.Version.ToString(3)} is available but couldn't be installed automatically.",
+                        $"Version {update.Version.ToString(3)} is available", "Download", update.ReleasePageUrl);
                 }
             }
             finally
@@ -310,21 +420,16 @@ namespace StreamDream
             }
         }
 
-        private void ShowUpdateBanner(string message, string actionText, string? downloadPageUrl)
+        private void ShowUpdateBanner(string message, string shortMessage, string actionText, string? downloadPageUrl)
         {
             _updateDownloadPageUrl = downloadPageUrl;
-            UpdateBannerText.Text = message;
-            UpdateBannerActionButton.Content = actionText;
-            UpdateBanner.Visibility = Visibility.Visible;
+            _state.UpdateMessage = message;
+            _state.UpdateShortMessage = shortMessage;
+            _state.UpdateActionText = actionText;
+            _state.IsUpdateVisible = true;
         }
 
-        private void UpdateBannerLaterButton_Click(object sender, RoutedEventArgs e)
-        {
-            // The update is already in place, so it applies at the next launch anyway
-            UpdateBanner.Visibility = Visibility.Collapsed;
-        }
-
-        private void UpdateBannerActionButton_Click(object sender, RoutedEventArgs e)
+        private void ApplyUpdate()
         {
             // The banner is only on the Setup screen, but double-check no countdown is active
             if (_timer.IsEnabled || _isFinishing)
@@ -335,7 +440,7 @@ namespace StreamDream
                 if (_updateDownloadPageUrl != null)
                 {
                     Process.Start(new ProcessStartInfo(_updateDownloadPageUrl) { UseShellExecute = true });
-                    UpdateBanner.Visibility = Visibility.Collapsed;
+                    _state.IsUpdateVisible = false;
                     return;
                 }
 
@@ -774,21 +879,16 @@ namespace StreamDream
             return string.Join(" ", words);
         }
 
-        private void StartTimerButton_Click(object sender, RoutedEventArgs e)
+        private void StartPreset(object? parameter)
         {
-            StartTimer();
-        }
-
-        private void PresetButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (sender is Button button && button.Tag is string tagValue)
+            if (parameter is string tagValue)
             {
                 string[] timeParts = tagValue.Split(',');
                 if (timeParts.Length == 3)
                 {
-                    HoursTextBox.Text = timeParts[0];
-                    MinutesTextBox.Text = timeParts[1];
-                    SecondsTextBox.Text = timeParts[2];
+                    _state.Hours = timeParts[0];
+                    _state.Minutes = timeParts[1];
+                    _state.Seconds = timeParts[2];
                     
                     // Automatically start the timer after setting the preset
                     StartTimer();
@@ -802,11 +902,11 @@ namespace StreamDream
                 return;
 
             // Switch to countdown screen
-            SetupScreen.Visibility = Visibility.Collapsed;
-            CountdownScreen.Visibility = Visibility.Visible;
+            _state.IsCountdown = true;
             
             // Start the timer
-            _isPaused = false;
+            SetPaused(false);
+            _totalTime = _remainingTime;
             _endTimeUtc = DateTime.UtcNow + _remainingTime;
             _timer.Interval = TimeSpan.FromSeconds(1);
             _timer.Start();
@@ -814,23 +914,22 @@ namespace StreamDream
             UpdateRefreshTimerState();
             
             UpdateCountdownDisplay();
-            UpdatePauseIndicator(); // Update the pause indicator display
         }
 
         private bool ValidateAndSetTime()
         {
             try
             {
-                int hours = int.Parse(HoursTextBox.Text);
-                int minutes = int.Parse(MinutesTextBox.Text);
-                int seconds = int.Parse(SecondsTextBox.Text);
+                int hours = int.Parse(_state.Hours);
+                int minutes = int.Parse(_state.Minutes);
+                int seconds = int.Parse(_state.Seconds);
 
                 if (hours < 0 || minutes < 0 || seconds < 0 || minutes >= 60 || seconds >= 60)
                 {
                     // Reset to default values instead of showing error
-                    HoursTextBox.Text = "0";
-                    MinutesTextBox.Text = "30";
-                    SecondsTextBox.Text = "0";
+                    _state.Hours = "0";
+                    _state.Minutes = "30";
+                    _state.Seconds = "0";
                     return false;
                 }
 
@@ -839,9 +938,9 @@ namespace StreamDream
                 if (_remainingTime.TotalSeconds <= 0)
                 {
                     // Set to default 30 minutes instead of showing error
-                    HoursTextBox.Text = "0";
-                    MinutesTextBox.Text = "30";
-                    SecondsTextBox.Text = "0";
+                    _state.Hours = "0";
+                    _state.Minutes = "30";
+                    _state.Seconds = "0";
                     _remainingTime = new TimeSpan(0, 30, 0);
                 }
 
@@ -850,9 +949,9 @@ namespace StreamDream
             catch (Exception)
             {
                 // Reset to default values instead of showing error
-                HoursTextBox.Text = "0";
-                MinutesTextBox.Text = "30";
-                SecondsTextBox.Text = "0";
+                _state.Hours = "0";
+                _state.Minutes = "30";
+                _state.Seconds = "0";
                 _remainingTime = new TimeSpan(0, 30, 0);
                 return true;
             }
@@ -892,14 +991,10 @@ namespace StreamDream
         {
             // Round up, so the display reads 00:01 during the last second and 00:00 only at the end
             var shown = TimeSpan.FromSeconds(Math.Ceiling(Math.Max(0, _remainingTime.TotalSeconds)));
-            int hours = (int)shown.TotalHours;
-
-            CountdownTextBlock.Text = hours > 0
-                ? $"{hours:D2}:{shown.Minutes:D2}:{shown.Seconds:D2}"
-                : $"{shown.Minutes:D2}:{shown.Seconds:D2}";
+            _state.ShowTime(shown, _totalTime);
         }
 
-        private void Add30MinButton_Click(object sender, RoutedEventArgs e)
+        private void Add30Min()
         {
             if (_isFinishing)
             {
@@ -908,6 +1003,7 @@ namespace StreamDream
 
             // Add 30 minutes to the remaining time (and to the end time, if running)
             _remainingTime += TimeSpan.FromMinutes(30);
+            _totalTime += TimeSpan.FromMinutes(30);
             if (!_isPaused)
             {
                 _endTimeUtc += TimeSpan.FromMinutes(30);
@@ -918,7 +1014,7 @@ namespace StreamDream
             UpdateCountdownDisplay();
         }
 
-        private void StopTimerButton_Click(object sender, RoutedEventArgs e)
+        private void StopAndReturn()
         {
             if (_isFinishing)
             {
@@ -941,7 +1037,7 @@ namespace StreamDream
             bool scansWereRunning = _refreshTimer.IsEnabled;
             _isFinishing = true;
             _refreshTimer.Stop();
-            CountdownScreen.IsEnabled = false;
+            _state.IsFinishing = true;
 
             try
             {
@@ -967,7 +1063,7 @@ namespace StreamDream
             finally
             {
                 _isFinishing = false;
-                CountdownScreen.IsEnabled = true;
+                _state.IsFinishing = false;
 
                 // Return to setup screen
                 ReturnToSetupScreen();
@@ -1071,7 +1167,7 @@ namespace StreamDream
         private void StopTimer()
         {
             _timer.Stop();
-            _isPaused = false;
+            SetPaused(false);
         }
 
         private void ReturnToSetupScreen()
@@ -1081,8 +1177,7 @@ namespace StreamDream
             UpdateRefreshTimerState();
             
             // Switch back to setup screen
-            CountdownScreen.Visibility = Visibility.Collapsed;
-            SetupScreen.Visibility = Visibility.Visible;
+            _state.IsCountdown = false;
             
             // Refresh the detected apps list
             RefreshDetectedApps();
@@ -1222,65 +1317,19 @@ namespace StreamDream
 
             _currentDetectedStreaming = new HashSet<string>(newDetectedStreaming, StringComparer.OrdinalIgnoreCase);
 
-            ApplyQuickLaunchButtonState(DisneyPlusQuickLaunchButton, _currentDetectedStreaming.Contains("Disney+"));
-            ApplyQuickLaunchButtonState(NetflixQuickLaunchButton, _currentDetectedStreaming.Contains("Netflix"));
-            ApplyQuickLaunchButtonState(HboMaxQuickLaunchButton, _currentDetectedStreaming.Contains("HBO Max"));
-            ApplyQuickLaunchButtonState(ParamountPlusQuickLaunchButton, _currentDetectedStreaming.Contains("Paramount+"));
-            ApplyQuickLaunchButtonState(PrimeVideoQuickLaunchButton, _currentDetectedStreaming.Contains("Prime Video"));
-            ApplyQuickLaunchButtonState(PeacockQuickLaunchButton, _currentDetectedStreaming.Contains("Peacock"));
-            ApplyQuickLaunchButtonState(StremioQuickLaunchButton, _currentDetectedStreaming.Contains("Stremio"));
-
-            ApplyQuickLaunchButtonState(DisneyPlusQuickLaunchButtonCountdown, _currentDetectedStreaming.Contains("Disney+"));
-            ApplyQuickLaunchButtonState(NetflixQuickLaunchButtonCountdown, _currentDetectedStreaming.Contains("Netflix"));
-            ApplyQuickLaunchButtonState(HboMaxQuickLaunchButtonCountdown, _currentDetectedStreaming.Contains("HBO Max"));
-            ApplyQuickLaunchButtonState(ParamountPlusQuickLaunchButtonCountdown, _currentDetectedStreaming.Contains("Paramount+"));
-            ApplyQuickLaunchButtonState(PrimeVideoQuickLaunchButtonCountdown, _currentDetectedStreaming.Contains("Prime Video"));
-            ApplyQuickLaunchButtonState(PeacockQuickLaunchButtonCountdown, _currentDetectedStreaming.Contains("Peacock"));
-            ApplyQuickLaunchButtonState(StremioQuickLaunchButtonCountdown, _currentDetectedStreaming.Contains("Stremio"));
+            foreach (var service in _state.Services)
+            {
+                service.IsRunning = _currentDetectedStreaming.Contains(service.Name);
+            }
         }
 
-        private void ApplyQuickLaunchButtonState(Button button, bool isRunning)
+        private void SetPaused(bool isPaused)
         {
-            if (isRunning)
-            {
-                button.BorderBrush = new SolidColorBrush(Color.FromRgb(0x66, 0xB8, 0xFF));
-                button.Background = new SolidColorBrush(Color.FromRgb(0x4A, 0x78, 0xB0));
-                button.Effect = new DropShadowEffect
-                {
-                    Color = Color.FromRgb(0x4A, 0xB8, 0xFF),
-                    BlurRadius = 18,
-                    ShadowDepth = 0,
-                    Opacity = 0.9
-                };
-            }
-            else
-            {
-                button.BorderBrush = new SolidColorBrush(Color.FromRgb(0x6C, 0x5C, 0xA8));
-                button.Background = new SolidColorBrush(Color.FromRgb(0x2A, 0x2A, 0x3A));
-                button.Effect = null;
-            }
+            _isPaused = isPaused;
+            _state.IsPaused = isPaused;
         }
 
-        private void UpdatePauseIndicator()
-        {
-            // Show/hide pause indicator and update hint text
-            if (_isPaused)
-            {
-                PauseIndicator.Visibility = Visibility.Visible;
-                ClickHint.Text = "paused";
-                PauseButtonText.Text = "Resume";
-                CountdownTextBlock.Foreground = new SolidColorBrush(Color.FromRgb(0x8A, 0x7A, 0x4A)); // Orange when paused
-            }
-            else
-            {
-                PauseIndicator.Visibility = Visibility.Collapsed;
-                ClickHint.Text = "running";
-                PauseButtonText.Text = "Pause";
-                CountdownTextBlock.Foreground = new SolidColorBrush(Color.FromRgb(0x4A, 0x8A, 0x4A)); // Green when running
-            }
-        }
-
-        private void PauseTimerButton_Click(object sender, RoutedEventArgs e)
+        private void TogglePause()
         {
             if (_isFinishing)
             {
@@ -1291,7 +1340,7 @@ namespace StreamDream
             {
                 // Resume: the remaining time restarts from now
                 _endTimeUtc = DateTime.UtcNow + _remainingTime;
-                _isPaused = false;
+                SetPaused(false);
                 _timer.Interval = TimeSpan.FromMilliseconds(50);
             }
             else
@@ -1302,21 +1351,15 @@ namespace StreamDream
                 {
                     _remainingTime = TimeSpan.Zero;
                 }
-                _isPaused = true;
-                UpdateCountdownDisplay();
+                SetPaused(true);
             }
 
+            UpdateCountdownDisplay();
             UpdateRefreshTimerState();
-            UpdatePauseIndicator();
         }
 
-        private void QuickLaunchButton_Click(object sender, RoutedEventArgs e)
+        private void LaunchService(string serviceKey)
         {
-            if (sender is not Button button || button.Tag is not string serviceKey)
-            {
-                return;
-            }
-
             if (!_quickLaunchConfigs.TryGetValue(serviceKey, out var config))
             {
                 MessageBox.Show("Quick Launch configuration is missing for this service.", "Launch Failed", MessageBoxButton.OK, MessageBoxImage.Warning);
