@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    
+    <!-- Framework-dependent deployment: needs the .NET 10 Desktop Runtime installed on the PC.
+         Keeps the exe small and lets the shared runtime receive security updates. -->
+    <SelfContained>false</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <!-- Precompile to native code so startup doesn't wait on the JIT (matters on low-end CPUs) -->
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- No background GC thread; this app allocates very little -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <ApplicationIcon>StreamDreamIcon.ico</ApplicationIcon>
+
+    <!-- App version. The updater compares it with the latest GitHub release tag (vX.Y.Z), so
+         bump it for every release; release.ps1 tags the release from this value. -->
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <!-- Keep this PC's folder path out of Release exes: the compiler records the .pdb path and
+       source paths inside the assembly, so map the repo folder to a neutral "/_/". Release only,
+       because the mapping would stop the debugger finding source files in Debug builds. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))=/_/</PathMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="StreamDreamIcon.ico" />
+  </ItemGroup>
+
+</Project>
